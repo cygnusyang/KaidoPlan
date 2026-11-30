@@ -8,6 +8,14 @@ Claude Code and Codex do the work; KaidoPlan keeps the WBS, dependencies, schedu
 
 macOS 14 (Sonoma) or later · universal binary (Apple silicon and Intel) · plans are local `.kaido` files
 
+## Try it: what would delay a release?
+
+Open KaidoPlan and create a small Pomodoro app plan. Add three tasks: **Build the timer**, **Test start and pause**, and **Package the release**. Link them in that order, add estimates, then open the Gantt view and check the critical path. Try increasing the timer estimate and compare the resulting schedule.
+
+If you use Claude Code or Codex, connect KaidoPlan through MCP and ask: **Which tasks are on the critical path, and why? Read the plan without editing it.**
+
+Start with the [prebuilt macOS download](https://github.com/cygnusyang/KaidoPlan/releases/latest). The same release page includes the CLI and MCP bundle; no source build is needed.
+
 ## Install
 
 **Homebrew** — one command, keeps the app updated:
