@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KaidoPlan release notes</title>
-<meta name="description" content="What shipped in each public KaidoPlan release, newest first. One entry per version, with a permanent page for each.">
+<meta name="description" content="What shipped in each public KaidoPlan v4 release, newest first. Every entry links to a permanent page; releases before v4.0.0 stay on GitHub.">
 <link rel="canonical" href="https://kaidoplan.cygnusyang.top/changelog.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KaidoPlan">
 <meta property="og:title" content="KaidoPlan release notes">
-<meta property="og:description" content="What shipped in each public KaidoPlan release, newest first. One entry per version, with a permanent page for each.">
+<meta property="og:description" content="What shipped in each public KaidoPlan v4 release, newest first. Every entry links to a permanent page; releases before v4.0.0 stay on GitHub.">
 <meta property="og:url" content="https://kaidoplan.cygnusyang.top/changelog.html">
 <meta property="og:image" content="https://kaidoplan.cygnusyang.top/assets/workbench-en.webp">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14161c">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="learn.css">
-<link rel="alternate" type="application/rss+xml" title="KaidoPlan release notes" href="/changelog.xml">
+
 <script src="theme.js"></script>
 <script src="analytics.js" defer></script>
 <script type="application/ld+json">
@@ -23,10 +23,10 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Release notes",
-  "description": "What shipped in each public KaidoPlan release, newest first. One entry per version, with a permanent page for each.",
+  "description": "What shipped in each public KaidoPlan v4 release, newest first. Every entry links to a permanent page; releases before v4.0.0 stay on GitHub.",
   "url": "https://kaidoplan.cygnusyang.top/changelog.html",
   "datePublished": "2026-11-16",
-  "dateModified": "2026-11-16",
+  "dateModified": "2026-12-04",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -91,31 +91,110 @@
   ]
 }
 </script>
-</head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="wrap nav"><a class="brand" href="index.html" aria-label="KaidoPlan home">kaidoplan<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="guides.html">Guides</a><a href="index.html#pricing">Pricing</a><a class="pill" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content">Download for macOS ↗</a></nav></header>
-<main class="prose" id="main">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="index.html" aria-label="KaidoPlan home">kaidoplan<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="guides.html">Guides</a><a href="index.html#pricing">Pricing</a><a class="pill" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content">Download for macOS ↗</a></nav></header><main class="prose" id="main">
 <p class="kicker">Changelog</p>
 <h1>Release notes</h1>
 <p class="dek">One entry per public release, newest first. Each version keeps a permanent URL, and the same entries are available as RSS.</p>
-<p class="meta">Updated 2026-11-16 · by cygnus, the developer of KaidoPlan</p>
-<h2 id="v3.4.0">v3.4.0 — 2026-11-07</h2>
-<p><strong>One switch per MCP client, a stdio mode, and a stable port.</strong></p>
+<p class="meta">Updated 2026-12-04 · by cygnus, the developer of KaidoPlan</p>
+<p>v4.1.8 is the current public release. Store versions follow their own review schedule.</p>
+<h2 id="v4.1.8">v4.1.8 — 2026-12-04</h2>
+<p><strong>Usage now comes from the session files, not from a field that describes one API call.</strong></p>
+<h2>Fixed</h2>
 <ul>
-<li>Claude Desktop, Claude Code, Cursor, Codex and WorkBuddy each get one switch. Flipping it writes only the <code>mcpServers.kaidoplan</code> key into that client's configuration — indentation, key order and line endings elsewhere are preserved byte for byte. Turning it off removes the same key.</li>
-<li>Each row reports its own state: connected, configuration needs updating, write failure with a reason and retry, not connected, client not installed. One client failing does not affect the others.</li>
-<li>The app binary can act as a stdio MCP server with <code>--mcp-stdio</code>: no window, no Dock icon, and no separate CLI install required for a client to start it.</li>
-<li>The MCP service is on by default on the loopback address; a previously stored explicit off setting is respected rather than overwritten.</li>
-<li>The bound port is persisted across launches, with a fallback range of 56 private ports when it is taken. A fallback does not overwrite the stored preference.</li>
-<li>When the endpoint or token changes, configurations of enabled clients are rewritten automatically.</li>
+<li><code>usage run claude</code> now sums the session files — the main session plus <code>subagents/agent-*.jsonl</code> — instead of trusting <code>result.usage</code>, which reports only the last API call.</li><li>A six-call run that consumed 21,701 input tokens had been recorded as 337; subagent logs accounted for another third of the input.</li><li><code>result.usage</code> remains a fallback when no session file exists, and the note says so.</li><li>Existing ledger entries are not migrated; recompute them if you need exact totals.</li>
 </ul>
-<p><a href="changelog/v3-4-0.html">Permanent page for v3.4.0</a></p>
-<p>Earlier versions are listed in <a href="https://github.com/cygnusyang/KaidoPlan/releases">GitHub Releases</a>. The version on this page is the public release; development builds are not announced here.</p>
+<h2>Internal</h2>
+<ul>
+<li>A test that polled every 2 ms was starving the projection it waited on: 75.28 s timeout became 0.35 s with no assertion weakened.</li>
+</ul>
+<p><a href="changelog/v4-1-8.html">Permanent page for v4.1.8</a></p>
+<h2 id="v4.1.7">v4.1.7 — 2026-12-03</h2>
+<p><strong>The click flips the arrow; the row set arrives from a background projection.</strong></p>
+<h2>Performance</h2>
+<ul>
+<li>Expanding or collapsing an outline node only flips the arrow on the main thread; the rows come from the same background projection as the status menu.</li><li>On a 1,000-task project the click measured 0.0 ms of main-thread time.</li><li>If the session version changes before the projection lands, the result is discarded and the view rebuilds in full.</li><li>The arrow reads the rendered row set, not the stored expansion set, so ancestors forced open by a filter point the right way.</li>
+</ul>
+<p><a href="changelog/v4-1-7.html">Permanent page for v4.1.7</a></p>
+<h2 id="v4.1.6">v4.1.6 — 2026-12-03</h2>
+<p><strong>The two ledger commands the 4.1 contract promised now exist on the command line.</strong></p>
+<h2>Added</h2>
+<ul>
+<li><code>usage reconcile</code> closes pending runs whose process is gone or that stayed open for more than 24 hours. Runs from other hosts and live local runs stay pending; the command is repeatable.</li><li><code>usage compact</code> folds the ledger only past 1 MB or 2,000 rows. Records with a non-1 schema and unknown types are preserved; corrupt lines are dropped.</li><li>Both write to the ledger and are Pro features. <code>usage list</code> and <code>usage report</code> stay read-only and never rewrite it.</li>
+</ul>
+<p><a href="changelog/v4-1-6.html">Permanent page for v4.1.6</a></p>
+<h2 id="v4.1.5">v4.1.5 — 2026-12-01</h2>
+<p><strong>The .mcpb download no longer arrives unsigned for Gatekeeper.</strong></p>
+<h2>Fixed</h2>
+<ul>
+<li>The CLI and MCP binaries were signed but never notarized. Downloads from the MCP Registry carried a quarantine flag, Gatekeeper killed the process (rc=137), and clients reported that the server would not start.</li><li><code>tools/sign-notarize.sh</code> now notarizes each binary and aborts the release unless Apple returns Accepted.</li><li>The app icon gets transparent corners and padding on every size, fixing the clipped, oversized icon in Launchpad on older macOS.</li>
+</ul>
+<p><a href="changelog/v4-1-5.html">Permanent page for v4.1.5</a></p>
+<h2 id="v4.1.4">v4.1.4 — 2026-11-29</h2>
+<p><strong>The window answers immediately; the schedule catches up behind it.</strong></p>
+<h2>Fixed</h2>
+<ul>
+<li>Confirming a status in the outline menu updates the task icon immediately; schedule, group rollups and the Gantt refresh in the background.</li><li>Filter typing computes in the background and applies only the latest request, so fast input no longer blocks the window.</li>
+</ul>
+<p><a href="changelog/v4-1-4.html">Permanent page for v4.1.4</a></p>
+<h2 id="v4.1.3">v4.1.3 — 2026-11-27</h2>
+<p><strong>First store submission of 4.1, plus the concurrency and data-integrity fixes from 4.1.1 and 4.1.2.</strong></p>
+<h2>Changed</h2>
+<ul>
+<li>First Mac App Store submission of the 4.1 line; the code matches v4.1.2 and only four version strings changed.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+<li>Session writes hold a cross-process lock; a concurrent <code>task add</code> now gets a stable error code instead of silently losing an update.</li><li><code>status batch</code> validates each row and returns per-row results; one invalid status no longer aborts the batch.</li><li>Historical dirty data — negative effort, non-positive duration — is reported by <code>violations</code>, not only blocked at import.</li><li>The sandboxed MCP panel no longer shows a permanent error before the service has started.</li>
+</ul>
+<p><a href="changelog/v4-1-3.html">Permanent page for v4.1.3</a></p>
+<h2 id="v4.1.2">v4.1.2 — 2026-11-26</h2>
+<p><strong>Past feedback defects became a regression script that runs the real binary.</strong></p>
+<h2>Added</h2>
+<ul>
+<li><code>tools/regression-cli.sh</code> turns past feedback defects into 44 black-box checks; each runs in its own temporary directory, which is kept on failure.</li>
+</ul>
+<h2>Fixed</h2>
+<ul>
+<li>An empty baseline name is a usage error (exit 2), matching the other empty-name paths.</li><li>Opening an old project clears duration and effort left on milestones.</li><li>Per-command help and MCP validation were filled in to match the CLI.</li>
+</ul>
+<p><a href="changelog/v4-1-2.html">Permanent page for v4.1.2</a></p>
+<h2 id="v4.1.1">v4.1.1 — 2026-11-26</h2>
+<p><strong>Small correctness fixes at the boundary, where bad input used to get through.</strong></p>
+<h2>Fixed</h2>
+<ul>
+<li><code>task add --effort 8 "Interface design"</code> keeps the title; unknown options and extra positional arguments are usage errors.</li><li>Milestones reject effort and duration, and converting a task to a milestone clears both.</li><li><code>baseline create &lt;name&gt;</code> stores the name; empty names are rejected for baselines, tasks, resources and statuses.</li><li><code>project create</code> refuses an existing file without <code>--force</code>; <code>task delete</code> refuses while other tasks depend on it and names them.</li><li>Reverse windows are rejected; <code>violations</code> exits 1 with valid JSON; assigning the same resource twice produces one allocation.</li>
+</ul>
+<p><a href="changelog/v4-1-1.html">Permanent page for v4.1.1</a></p>
+<h2 id="v4.1.0">v4.1.0 — 2026-11-24</h2>
+<p><strong>See which AI tools ran a task, and what each one actually consumed.</strong></p>
+<h2>Added</h2>
+<ul>
+<li>Task-level token accounting: input, output, cache-read and cache-creation counts are stored raw, not summed by default.</li><li>One source per run; unknown keys stay unknown instead of becoming 0; mixed-tool totals add only like fields and are marked <code>mixedTools</code>.</li><li>Five commands: <code>usage run</code> (wraps Claude Code, Codex and OpenCode), <code>usage ingest</code>, <code>usage import</code>, <code>usage list</code>, <code>usage report</code>. Run, ingest and import need Pro; list and report are free and read-only.</li><li>The ledger is a local JSONL file with a whitelist of fields; prompts, replies, command history, environment variables and secrets never enter it.</li><li>The task inspector shows usage per tool and refreshes when the ledger changes on disk.</li>
+</ul>
+<p><a href="changelog/v4-1-0.html">Permanent page for v4.1.0</a></p>
+<h2 id="v4.0.4">v4.0.4 — 2026-11-22</h2>
+<p><strong>The direct build can explain why a machine is not activated, and offers a way out.</strong></p>
+<h2>Fixed</h2>
+<ul>
+<li>The Pro sheet shows channel, order, licence, email, issue and expiry dates, and seat usage read from the server's 409 body.</li><li>A valid signed payload is enough to show the licence; the file picker only appears when the file is missing, fails verification, or belongs to another product.</li><li>The resolving phase no longer hangs when there are no entitlement providers.</li><li>A full seat count keeps the change-licence link visible, since that is the only way out.</li>
+</ul>
+<p><a href="changelog/v4-0-4.html">Permanent page for v4.0.4</a></p>
+<h2 id="v4.0.0">v4.0.0 — 2026-11-18</h2>
+<p><strong>One licence service for several apps, and one capability matrix for GUI, CLI and MCP.</strong></p>
+<h2>Added</h2>
+<ul>
+<li>The licence service became multi-product: a <code>products</code> table, per-product secrets, and activation/refresh endpoints.</li><li>Email OTP accounts, self-service device unbind and account deletion for the direct build; the App Store build compiles the account UI out.</li><li>Nine capabilities that only the GUI had reached CLI and MCP; HTML report export is shared by GUI, CLI and MCP.</li><li>A capability matrix and a parity CI job check CLI commands, MCP tools and session methods against one source.</li>
+</ul>
+<h2>Changed</h2>
+<ul>
+<li>Offline-first unchanged: 30-day token, refresh at 7 days left, 7-day grace; <code>.kaido</code> files always open and edit.</li><li>The privacy policy now discloses the optional account.</li>
+</ul>
+<p><a href="changelog/v4-0-0.html">Permanent page for v4.0.0</a></p>
+<p>Releases before v4.0.0 — and the permanent page for <a href="changelog/v3-4-0.html">v3.4.0</a> — are listed in <a href="https://github.com/cygnusyang/KaidoPlan/releases">GitHub Releases</a>. Development builds are not announced here.</p>
 <h2>Questions this page does not answer</h2>
-<details><summary>How do I get notified?</summary><p>The RSS feed at /changelog.xml, or the release watch on GitHub. There is no mailing list for releases.</p></details>
-<details><summary>Is the App Store build the same version?</summary><p>The direct download is what this page tracks. Store versions follow their own review schedule.</p></details>
+<details><summary>How do I get notified?</summary><p>The RSS feed at /changelog.xml, or the release watch on GitHub. There is no mailing list for releases.</p></details><details><summary>Is the App Store build the same version?</summary><p>The direct download is what this page tracks. Store versions follow their own review schedule.</p></details>
 <div class="cta"><strong>KaidoPlan runs on macOS 14 or later.</strong><p>Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.</p><a class="button" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content-cta">Download KaidoPlan</a><a class="button secondary" href="index.html#pricing">Pricing</a></div>
 <nav class="related" aria-label="Related pages"><h2>Related</h2><ul><li><a href="guides/kaidoplan-quickstart.html">Set up a KaidoPlan plan in ten minutes</a><span class="why">Guide · 10 minutes</span></li><li><a href="features/mcp-clients.html">Connecting an agent</a><span class="why">Features · Integration</span></li></ul><p class="tagline"><a href="guides.html">All guides and answers</a></p></nav>
-</main>
-<footer class="footer"><div class="wrap footer-inner"><span>© KaidoPlan · Critical path for AI projects</span><span><a href="/guides.html">Guides</a> · <a href="mailto:support@cygnusyang.top">Contact</a> · <a href="/terms.html">Terms of sale</a> · <a href="/refund.html">Refunds</a> · <a href="/privacy.html">Privacy</a> · <a href="/zh.html" lang="zh-Hans">简体中文</a></span></div></footer>
+</main><footer class="footer"><div class="wrap footer-inner"><span>© KaidoPlan · Critical path for AI projects</span><span><a href="/guides.html">Guides</a> · <a href="mailto:support@cygnusyang.top">Contact</a> · <a href="/terms.html">Terms of sale</a> · <a href="/refund.html">Refunds</a> · <a href="/privacy.html">Privacy</a> · <a href="/zh.html" lang="zh-Hans">简体中文</a></span></div></footer>
 <script src="/theme.js"></script></body></html>

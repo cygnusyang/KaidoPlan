@@ -634,27 +634,199 @@ Changelog
 
 One entry per public release, newest first. Each version keeps a permanent URL, and the same entries are available as RSS.
 
-Updated 2026-11-16 · by cygnus, the developer of KaidoPlan
+Updated 2026-12-04 · by cygnus, the developer of KaidoPlan
 
-## v3.4.0 — 2026-11-07
+v4.1.8 is the current public release. Store versions follow their own review schedule.
 
-One switch per MCP client, a stdio mode, and a stable port.
+## v4.1.8 — 2026-12-04
 
-- Claude Desktop, Claude Code, Cursor, Codex and WorkBuddy each get one switch. Flipping it writes only the `mcpServers.kaidoplan` key into that client's configuration — indentation, key order and line endings elsewhere are preserved byte for byte. Turning it off removes the same key.
+Usage now comes from the session files, not from a field that describes one API call.
 
-- Each row reports its own state: connected, configuration needs updating, write failure with a reason and retry, not connected, client not installed. One client failing does not affect the others.
+## Fixed
 
-- The app binary can act as a stdio MCP server with `--mcp-stdio`: no window, no Dock icon, and no separate CLI install required for a client to start it.
+- `usage run claude` now sums the session files — the main session plus `subagents/agent-*.jsonl` — instead of trusting `result.usage`, which reports only the last API call.
 
-- The MCP service is on by default on the loopback address; a previously stored explicit off setting is respected rather than overwritten.
+- A six-call run that consumed 21,701 input tokens had been recorded as 337; subagent logs accounted for another third of the input.
 
-- The bound port is persisted across launches, with a fallback range of 56 private ports when it is taken. A fallback does not overwrite the stored preference.
+- `result.usage` remains a fallback when no session file exists, and the note says so.
 
-- When the endpoint or token changes, configurations of enabled clients are rewritten automatically.
+- Existing ledger entries are not migrated; recompute them if you need exact totals.
 
-Permanent page for v3.4.0
+## Internal
 
-Earlier versions are listed in GitHub Releases. The version on this page is the public release; development builds are not announced here.
+- A test that polled every 2 ms was starving the projection it waited on: 75.28 s timeout became 0.35 s with no assertion weakened.
+
+Permanent page for v4.1.8
+
+## v4.1.7 — 2026-12-03
+
+The click flips the arrow; the row set arrives from a background projection.
+
+## Performance
+
+- Expanding or collapsing an outline node only flips the arrow on the main thread; the rows come from the same background projection as the status menu.
+
+- On a 1,000-task project the click measured 0.0 ms of main-thread time.
+
+- If the session version changes before the projection lands, the result is discarded and the view rebuilds in full.
+
+- The arrow reads the rendered row set, not the stored expansion set, so ancestors forced open by a filter point the right way.
+
+Permanent page for v4.1.7
+
+## v4.1.6 — 2026-12-03
+
+The two ledger commands the 4.1 contract promised now exist on the command line.
+
+## Added
+
+- `usage reconcile` closes pending runs whose process is gone or that stayed open for more than 24 hours. Runs from other hosts and live local runs stay pending; the command is repeatable.
+
+- `usage compact` folds the ledger only past 1 MB or 2,000 rows. Records with a non-1 schema and unknown types are preserved; corrupt lines are dropped.
+
+- Both write to the ledger and are Pro features. `usage list` and `usage report` stay read-only and never rewrite it.
+
+Permanent page for v4.1.6
+
+## v4.1.5 — 2026-12-01
+
+The .mcpb download no longer arrives unsigned for Gatekeeper.
+
+## Fixed
+
+- The CLI and MCP binaries were signed but never notarized. Downloads from the MCP Registry carried a quarantine flag, Gatekeeper killed the process (rc=137), and clients reported that the server would not start.
+
+- `tools/sign-notarize.sh` now notarizes each binary and aborts the release unless Apple returns Accepted.
+
+- The app icon gets transparent corners and padding on every size, fixing the clipped, oversized icon in Launchpad on older macOS.
+
+Permanent page for v4.1.5
+
+## v4.1.4 — 2026-11-29
+
+The window answers immediately; the schedule catches up behind it.
+
+## Fixed
+
+- Confirming a status in the outline menu updates the task icon immediately; schedule, group rollups and the Gantt refresh in the background.
+
+- Filter typing computes in the background and applies only the latest request, so fast input no longer blocks the window.
+
+Permanent page for v4.1.4
+
+## v4.1.3 — 2026-11-27
+
+First store submission of 4.1, plus the concurrency and data-integrity fixes from 4.1.1 and 4.1.2.
+
+## Changed
+
+- First Mac App Store submission of the 4.1 line; the code matches v4.1.2 and only four version strings changed.
+
+## Fixed
+
+- Session writes hold a cross-process lock; a concurrent `task add` now gets a stable error code instead of silently losing an update.
+
+- `status batch` validates each row and returns per-row results; one invalid status no longer aborts the batch.
+
+- Historical dirty data — negative effort, non-positive duration — is reported by `violations`, not only blocked at import.
+
+- The sandboxed MCP panel no longer shows a permanent error before the service has started.
+
+Permanent page for v4.1.3
+
+## v4.1.2 — 2026-11-26
+
+Past feedback defects became a regression script that runs the real binary.
+
+## Added
+
+- `tools/regression-cli.sh` turns past feedback defects into 44 black-box checks; each runs in its own temporary directory, which is kept on failure.
+
+## Fixed
+
+- An empty baseline name is a usage error (exit 2), matching the other empty-name paths.
+
+- Opening an old project clears duration and effort left on milestones.
+
+- Per-command help and MCP validation were filled in to match the CLI.
+
+Permanent page for v4.1.2
+
+## v4.1.1 — 2026-11-26
+
+Small correctness fixes at the boundary, where bad input used to get through.
+
+## Fixed
+
+- `task add --effort 8 "Interface design"` keeps the title; unknown options and extra positional arguments are usage errors.
+
+- Milestones reject effort and duration, and converting a task to a milestone clears both.
+
+- `baseline create <name>` stores the name; empty names are rejected for baselines, tasks, resources and statuses.
+
+- `project create` refuses an existing file without `--force`; `task delete` refuses while other tasks depend on it and names them.
+
+- Reverse windows are rejected; `violations` exits 1 with valid JSON; assigning the same resource twice produces one allocation.
+
+Permanent page for v4.1.1
+
+## v4.1.0 — 2026-11-24
+
+See which AI tools ran a task, and what each one actually consumed.
+
+## Added
+
+- Task-level token accounting: input, output, cache-read and cache-creation counts are stored raw, not summed by default.
+
+- One source per run; unknown keys stay unknown instead of becoming 0; mixed-tool totals add only like fields and are marked `mixedTools`.
+
+- Five commands: `usage run` (wraps Claude Code, Codex and OpenCode), `usage ingest`, `usage import`, `usage list`, `usage report`. Run, ingest and import need Pro; list and report are free and read-only.
+
+- The ledger is a local JSONL file with a whitelist of fields; prompts, replies, command history, environment variables and secrets never enter it.
+
+- The task inspector shows usage per tool and refreshes when the ledger changes on disk.
+
+Permanent page for v4.1.0
+
+## v4.0.4 — 2026-11-22
+
+The direct build can explain why a machine is not activated, and offers a way out.
+
+## Fixed
+
+- The Pro sheet shows channel, order, licence, email, issue and expiry dates, and seat usage read from the server's 409 body.
+
+- A valid signed payload is enough to show the licence; the file picker only appears when the file is missing, fails verification, or belongs to another product.
+
+- The resolving phase no longer hangs when there are no entitlement providers.
+
+- A full seat count keeps the change-licence link visible, since that is the only way out.
+
+Permanent page for v4.0.4
+
+## v4.0.0 — 2026-11-18
+
+One licence service for several apps, and one capability matrix for GUI, CLI and MCP.
+
+## Added
+
+- The licence service became multi-product: a `products` table, per-product secrets, and activation/refresh endpoints.
+
+- Email OTP accounts, self-service device unbind and account deletion for the direct build; the App Store build compiles the account UI out.
+
+- Nine capabilities that only the GUI had reached CLI and MCP; HTML report export is shared by GUI, CLI and MCP.
+
+- A capability matrix and a parity CI job check CLI commands, MCP tools and session methods against one source.
+
+## Changed
+
+- Offline-first unchanged: 30-day token, refresh at 7 days left, 7-day grace; `.kaido` files always open and edit.
+
+- The privacy policy now discloses the optional account.
+
+Permanent page for v4.0.0
+
+Releases before v4.0.0 — and the permanent page for v3.4.0 — are listed in GitHub Releases. Development builds are not announced here.
 
 ## Questions this page does not answer
 
@@ -1227,7 +1399,7 @@ Connecting an agent stopped being a copy-and-paste exercise, and the app became 
 
 Updated 2026-11-16 · by cygnus, the developer of KaidoPlan
 
-This is the permanent page for v3.4.0. It is also the current public release.
+This is the permanent page for v3.4.0. It is kept for the record; see the changelog for the current release.
 
 ## Added
 
@@ -3481,6 +3653,436 @@ Download KaidoPlanPricing
 ##
 
 -
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-8.html
+
+Release · v4.1.8
+
+# v4.1.8 — 2026-12-04
+
+Usage now comes from the session files, not from a field that describes one API call.
+
+Published 2026-12-04 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.8.
+
+## Fixed
+
+- `usage run claude` now sums the session files — the main session plus `subagents/agent-*.jsonl` — instead of trusting `result.usage`, which reports only the last API call.
+
+- A six-call run that consumed 21,701 input tokens had been recorded as 337; subagent logs accounted for another third of the input.
+
+- `result.usage` remains a fallback when no session file exists, and the note says so.
+
+- Existing ledger entries are not migrated; recompute them if you need exact totals.
+
+## Internal
+
+- A test that polled every 2 ms was starving the projection it waited on: 75.28 s timeout became 0.35 s with no assertion weakened.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-7.html
+
+Release · v4.1.7
+
+# v4.1.7 — 2026-12-03
+
+The click flips the arrow; the row set arrives from a background projection.
+
+Published 2026-12-03 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.7.
+
+## Performance
+
+- Expanding or collapsing an outline node only flips the arrow on the main thread; the rows come from the same background projection as the status menu.
+
+- On a 1,000-task project the click measured 0.0 ms of main-thread time.
+
+- If the session version changes before the projection lands, the result is discarded and the view rebuilds in full.
+
+- The arrow reads the rendered row set, not the stored expansion set, so ancestors forced open by a filter point the right way.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-6.html
+
+Release · v4.1.6
+
+# v4.1.6 — 2026-12-03
+
+The two ledger commands the 4.1 contract promised now exist on the command line.
+
+Published 2026-12-03 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.6.
+
+## Added
+
+- `usage reconcile` closes pending runs whose process is gone or that stayed open for more than 24 hours. Runs from other hosts and live local runs stay pending; the command is repeatable.
+
+- `usage compact` folds the ledger only past 1 MB or 2,000 rows. Records with a non-1 schema and unknown types are preserved; corrupt lines are dropped.
+
+- Both write to the ledger and are Pro features. `usage list` and `usage report` stay read-only and never rewrite it.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-5.html
+
+Release · v4.1.5
+
+# v4.1.5 — 2026-12-01
+
+The .mcpb download no longer arrives unsigned for Gatekeeper.
+
+Published 2026-12-01 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.5.
+
+## Fixed
+
+- The CLI and MCP binaries were signed but never notarized. Downloads from the MCP Registry carried a quarantine flag, Gatekeeper killed the process (rc=137), and clients reported that the server would not start.
+
+- `tools/sign-notarize.sh` now notarizes each binary and aborts the release unless Apple returns Accepted.
+
+- The app icon gets transparent corners and padding on every size, fixing the clipped, oversized icon in Launchpad on older macOS.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-4.html
+
+Release · v4.1.4
+
+# v4.1.4 — 2026-11-29
+
+The window answers immediately; the schedule catches up behind it.
+
+Published 2026-11-29 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.4.
+
+## Fixed
+
+- Confirming a status in the outline menu updates the task icon immediately; schedule, group rollups and the Gantt refresh in the background.
+
+- Filter typing computes in the background and applies only the latest request, so fast input no longer blocks the window.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-3.html
+
+Release · v4.1.3
+
+# v4.1.3 — 2026-11-27
+
+First store submission of 4.1, plus the concurrency and data-integrity fixes from 4.1.1 and 4.1.2.
+
+Published 2026-11-27 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.3.
+
+## Changed
+
+- First Mac App Store submission of the 4.1 line; the code matches v4.1.2 and only four version strings changed.
+
+## Fixed
+
+- Session writes hold a cross-process lock; a concurrent `task add` now gets a stable error code instead of silently losing an update.
+
+- `status batch` validates each row and returns per-row results; one invalid status no longer aborts the batch.
+
+- Historical dirty data — negative effort, non-positive duration — is reported by `violations`, not only blocked at import.
+
+- The sandboxed MCP panel no longer shows a permanent error before the service has started.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-2.html
+
+Release · v4.1.2
+
+# v4.1.2 — 2026-11-26
+
+Past feedback defects became a regression script that runs the real binary.
+
+Published 2026-11-26 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.2.
+
+## Added
+
+- `tools/regression-cli.sh` turns past feedback defects into 44 black-box checks; each runs in its own temporary directory, which is kept on failure.
+
+## Fixed
+
+- An empty baseline name is a usage error (exit 2), matching the other empty-name paths.
+
+- Opening an old project clears duration and effort left on milestones.
+
+- Per-command help and MCP validation were filled in to match the CLI.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-1.html
+
+Release · v4.1.1
+
+# v4.1.1 — 2026-11-26
+
+Small correctness fixes at the boundary, where bad input used to get through.
+
+Published 2026-11-26 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.1.
+
+## Fixed
+
+- `task add --effort 8 "Interface design"` keeps the title; unknown options and extra positional arguments are usage errors.
+
+- Milestones reject effort and duration, and converting a task to a milestone clears both.
+
+- `baseline create <name>` stores the name; empty names are rejected for baselines, tasks, resources and statuses.
+
+- `project create` refuses an existing file without `--force`; `task delete` refuses while other tasks depend on it and names them.
+
+- Reverse windows are rejected; `violations` exits 1 with valid JSON; assigning the same resource twice produces one allocation.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-1-0.html
+
+Release · v4.1.0
+
+# v4.1.0 — 2026-11-24
+
+See which AI tools ran a task, and what each one actually consumed.
+
+Published 2026-11-24 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.1.0.
+
+## Added
+
+- Task-level token accounting: input, output, cache-read and cache-creation counts are stored raw, not summed by default.
+
+- One source per run; unknown keys stay unknown instead of becoming 0; mixed-tool totals add only like fields and are marked `mixedTools`.
+
+- Five commands: `usage run` (wraps Claude Code, Codex and OpenCode), `usage ingest`, `usage import`, `usage list`, `usage report`. Run, ingest and import need Pro; list and report are free and read-only.
+
+- The ledger is a local JSONL file with a whitelist of fields; prompts, replies, command history, environment variables and secrets never enter it.
+
+- The task inspector shows usage per tool and refreshes when the ledger changes on disk.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-0-4.html
+
+Release · v4.0.4
+
+# v4.0.4 — 2026-11-22
+
+The direct build can explain why a machine is not activated, and offers a way out.
+
+Published 2026-11-22 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.0.4.
+
+## Fixed
+
+- The Pro sheet shows channel, order, licence, email, issue and expiry dates, and seat usage read from the server's 409 body.
+
+- A valid signed payload is enough to show the licence; the file picker only appears when the file is missing, fails verification, or belongs to another product.
+
+- The resolving phase no longer hangs when there are no entitlement providers.
+
+- A full seat count keeps the change-licence link visible, since that is the only way out.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/changelog/v4-0-0.html
+
+Release · v4.0.0
+
+# v4.0.0 — 2026-11-18
+
+One licence service for several apps, and one capability matrix for GUI, CLI and MCP.
+
+Published 2026-11-18 · by cygnus, the developer of KaidoPlan
+
+This is the permanent page for v4.0.0.
+
+## Added
+
+- The licence service became multi-product: a `products` table, per-product secrets, and activation/refresh endpoints.
+
+- Email OTP accounts, self-service device unbind and account deletion for the direct build; the App Store build compiles the account UI out.
+
+- Nine capabilities that only the GUI had reached CLI and MCP; HTML report export is shared by GUI, CLI and MCP.
+
+- A capability matrix and a parity CI job check CLI commands, MCP tools and session methods against one source.
+
+## Changed
+
+- Offline-first unchanged: 30-day token, refresh at 7 days left, 7-day grace; `.kaido` files always open and edit.
+
+- The privacy policy now discloses the optional account.
+
+All release notes · Download on GitHub
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
 
 -
 
