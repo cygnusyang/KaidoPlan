@@ -128,7 +128,7 @@ Claude Code, Codex and other agents work task by task. KaidoPlan holds the WBS, 
 Download for macOS
 See a plan check
 
-macOS 14+ · 30-day full-feature trial, account optional · Local .kaido files
+macOS 14+ · 30-day full-feature trial, then US$9.99/year · Apple-signed and notarized · Local .kaido files
 
 Release 4.4 · plan checklocal .kaido
 
@@ -283,7 +283,7 @@ Claude Code、Codex 以及其它智能体一项一项往下干。KaidoPlan 把 W
 下载 KaidoPlan for macOS
 看一次计划校验
 
-macOS 14+ · 30 天全功能试用，账号可选 · 本地 .kaido 文件
+macOS 14+ · 30 天全功能试用，之后 US$9.99/年 · 已签名并通过 Apple 公证 · 本地 .kaido 文件
 
 Release 4.4 · 计划校验本地 .kaido
 

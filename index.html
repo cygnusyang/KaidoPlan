@@ -122,7 +122,7 @@ html[data-theme="light"] {
 #pricing .license .price { font: 500 38px/1.1 var(--font-display); letter-spacing: -.03em; margin: 0; }
 #pricing .faq { display: grid; gap: var(--s-3); }
 #pricing .faq details { border-top: 1px solid var(--line); padding-top: var(--s-3); }
-#pricing .faq summary { cursor: pointer; font-weight: 500; }
+#pricing .faq summary, #pricing .resend > summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
 #pricing .faq p { color: var(--muted); max-width: 62ch; }
 #pricing .resend, #updates .subscribe { display: grid; gap: var(--s-4); }
 #pricing .resend form, #updates .subscribe form { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: end; }
@@ -132,7 +132,8 @@ html[data-theme="light"] {
 #install code { display: block; padding: var(--s-4) 0; color: var(--ink); font: 400 14px/1.7 var(--font-mono); overflow-wrap: anywhere; }
   footer.closing { height: auto; }
   footer.closing > .wrap { height: auto; grid-template-rows: auto auto; align-content: space-between; }
-.close__word { line-height: 1.15; }
+@media (max-height: 700px) { .hero__window { display: none; } }
+  .close__word { line-height: 1.15; }
 @media (max-width: 639px) {
   #check .checkrow { grid-template-columns: 1fr auto; } #check .checkrow .date { grid-column: 1; } #pricing .license { padding: 0; }
   .hero .pill { margin-bottom: var(--s-2); }
@@ -197,7 +198,7 @@ html[data-theme="light"] {
           <a class="btn btn--primary" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="hero">Download for macOS</a>
           <a class="btn btn--secondary" href="#check">See a plan check</a>
         </div>
-        <p class="t-small muted">macOS 14+ · 30-day full-feature trial, account optional · Local .kaido files</p>
+        <p class="t-small muted">macOS 14+ · 30-day full-feature trial, then US$9.99/year · Apple-signed and notarized · Local .kaido files</p>
       </div>
       <div class="hero__window" role="img" aria-label="KaidoPlan workbench showing a release plan, its critical path and two scheduling violations">
         <div class="ly-piece d-win d-win--dark" aria-hidden="true">
@@ -289,7 +290,7 @@ html[data-theme="light"] {
       <svg class="mock" viewBox="0 0 640 300" role="img" aria-label="Example release note card with version number, three change lines and a known-issues line">
         <rect x="1" y="1" width="638" height="298" rx="12" fill="#ffffff" stroke="#d9dee8" stroke-width="2"/>
         <text x="28" y="48" font-family="JetBrains Mono, monospace" font-size="15" fill="#426be8">RELEASE NOTE · EXAMPLE</text>
-        <text x="28" y="92" font-family="Host Grotesk, sans-serif" font-size="30" font-weight="600" fill="#11151d">v4.4.1</text>
+        <text x="28" y="92" font-family="Host Grotesk, sans-serif" font-size="30" font-weight="600" fill="#11151d">v4.4.x</text>
         <path d="M28 112h584" stroke="#e6e9f0" stroke-width="2"/>
         <text x="28" y="148" font-family="Host Grotesk, sans-serif" font-size="17" fill="#11151d">Critical path keeps slack after an agent writes back</text>
         <text x="28" y="180" font-family="Host Grotesk, sans-serif" font-size="17" fill="#11151d">Plan check reports cycles with the blocking task named</text>
@@ -315,7 +316,7 @@ html[data-theme="light"] {
         <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install --cask cygnusyang/kaidoplan/kaidoplan</text>
         <text x="28" y="106" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Downloading KaidoPlan.dmg</text>
         <text x="28" y="148" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install cygnusyang/kaidoplan/kaidoplan-cli</text>
-        <text x="28" y="178" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installed kaidoplan-cli 4.4.1</text>
+        <text x="28" y="178" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installed kaidoplan-cli</text>
         <text x="28" y="222" font-family="JetBrains Mono, monospace" font-size="14" fill="#aeb6c6">Terminal example · commands below are copyable</text>
       </svg>
       <div class="install-cmds">
@@ -357,6 +358,12 @@ html[data-theme="light"] {
   var watchdog = null;
   var fallback = null;
   var isZh = (document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0;
+
+  var q = new URLSearchParams(location.search);
+  var ptxn = q.get("_ptxn") || "";
+  var dsc = q.get("dsc") || "";
+  var code = q.get("code") || "";
+  var ref = (q.get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60);
 
   function clearWatchdog() {
     if (watchdog) { clearTimeout(watchdog); watchdog = null; }
@@ -402,10 +409,21 @@ html[data-theme="light"] {
     return fallback;
   }
 
+  function buyButton() { return document.getElementById("buy-kaido-pro"); }
+
+  function resetBuy() {
+    var btn = buyButton();
+    if (!btn) { return; }
+    btn.removeAttribute("aria-busy");
+    var label = btn.getAttribute("data-label");
+    if (label) { btn.textContent = label; }
+  }
+
   function showFallback(reason) {
     clearWatchdog();
-    try { Paddle.Checkout.close(); } catch (e) {}
+    try { if (window.Paddle && Paddle.Checkout) { Paddle.Checkout.close(); } } catch (e) {}
     fallbackNode().hidden = false;
+    resetBuy();
     if (window.console && console.error) {
       console.error("[kaidoplan] checkout unavailable:", reason);
     }
@@ -432,6 +450,45 @@ html[data-theme="light"] {
     }
   });
 
+  function openCheckout(priceId) {
+    var opts = {
+      items: [{ priceId: priceId, quantity: 1 }],
+      settings: { showAddDiscounts: false }
+    };
+    if (/^dsc_[A-Za-z0-9]+$/.test(dsc)) {
+      opts.discountId = dsc;
+      opts.settings.allowDiscountRemoval = false;
+    } else if (code) {
+      opts.discountCode = code;
+      opts.settings.allowDiscountRemoval = false;
+    }
+    if (ref) { opts.customData = { ref: ref }; }
+    armWatchdog();
+    Paddle.Checkout.open(opts);
+  }
+
+  /* The click handler is bound whether or not Paddle loaded: the only paid entry point
+     must never be a dead button. When Paddle is missing the fallback (mailto + trial) shows. */
+  function onBuy(e) {
+    e.preventDefault();
+    var btn = e.currentTarget;
+    if (!btn.getAttribute("data-label")) { btn.setAttribute("data-label", btn.textContent); }
+    btn.setAttribute("aria-busy", "true");
+    btn.textContent = isZh ? "正在打开结账…" : "Opening checkout…";
+    if (!window.Paddle || !window.Paddle.Initialize) {
+      showFallback("paddle.js unavailable");
+      return;
+    }
+    openCheckout(btn.getAttribute("data-price"));
+  }
+
+  function bindBuy() {
+    var btn = buyButton();
+    if (!btn || btn.getAttribute("data-bound") === "1") { return; }
+    btn.setAttribute("data-bound", "1");
+    btn.addEventListener("click", onBuy);
+  }
+
   function start() {
     if (!window.Paddle || !window.Paddle.Initialize) {
       if (tries++ < 50) { setTimeout(start, 100); }
@@ -439,57 +496,34 @@ html[data-theme="light"] {
     }
     Paddle.Initialize({ token: "live_4a29a303f49f7dc47c33854986c", eventCallback: onPaddleEvent });
 
-    var q = new URLSearchParams(location.search);
-    var ptxn = q.get("_ptxn") || "";
     if (/^txn_[A-Za-z0-9]+$/.test(ptxn)) {
       armWatchdog();
       Paddle.Checkout.open({ transactionId: ptxn });
       return;
     }
 
-    var dsc = q.get("dsc") || "";
-    var code = q.get("code") || "";
-    var ref = (q.get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60);
     var hasOffer = /^dsc_[A-Za-z0-9]+$/.test(dsc) || code.length > 0;
-
-    var btn = document.getElementById("buy-kaido-pro");
-    if (!btn) { return; }
-
-    function openCheckout(priceId) {
-      var opts = {
-        items: [{ priceId: priceId, quantity: 1 }],
-        settings: { showAddDiscounts: false }
-      };
-      if (/^dsc_[A-Za-z0-9]+$/.test(dsc)) {
-        opts.discountId = dsc;
-        opts.settings.allowDiscountRemoval = false;
-      } else if (code) {
-        opts.discountCode = code;
-        opts.settings.allowDiscountRemoval = false;
-      }
-      if (ref) { opts.customData = { ref: ref }; }
-      armWatchdog();
-      Paddle.Checkout.open(opts);
-    }
-
     if (hasOffer) {
-      var note = document.createElement("p");
-      note.className = "t-small";
-      note.textContent = isZh
-        ? "专属优惠已应用，结账时自动生效"
-        : "Your discount is applied automatically at checkout.";
-      btn.parentNode.insertBefore(note, btn.nextSibling);
+      var btn = buyButton();
+      if (btn && btn.parentNode) {
+        var note = document.createElement("p");
+        note.className = "t-small";
+        note.textContent = isZh
+          ? "专属优惠已应用，结账时自动生效"
+          : "Your discount is applied automatically at checkout.";
+        btn.parentNode.insertBefore(note, btn.nextSibling);
+      }
     }
+  }
 
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      openCheckout(btn.getAttribute("data-price"));
-    });
+  function boot() {
+    bindBuy();
+    start();
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    start();
+    boot();
   }
 })();
 </script>
