@@ -176,6 +176,9 @@ input::placeholder { color: var(--muted); opacity: 1; }
   animation: ui-spin 700ms linear infinite;
 }
 @media (prefers-reduced-motion: reduce) { .btn[aria-busy="true"]::before { animation-duration: 2.4s; } }
+/* the hero window sits on the lit ground, so its title bar takes that ground's ink: in dark mode
+   the page ink turned pale and the bar label fell to 1.47:1 on the cream frame */
+.hero__window { color: var(--ground-ink, #2a2622); }
 /* a mock in a flex column keeps its ratio instead of being squeezed by the row's height */
 .mock { flex: none; }
 #pricing .license > p { max-width: 62ch; }
