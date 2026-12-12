@@ -110,7 +110,7 @@ html[data-theme="light"] {
 .ui-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 #pricing .resend > summary { list-style: none; }
 #pricing .resend > summary::-webkit-details-marker { display: none; }
-.mock { display: block; width: 100%; max-width: 640px; height: auto; }
+.mock { display: block; width: 100%; max-width: 500px; height: auto; }
 #why > .wrap > .link { display: block; width: 100%; }
 #pricing .license { display: grid; gap: var(--s-4); padding: 0; border: 0; background: transparent; }
 #pricing .license h3 { font-size: 18px; line-height: 26px; }
@@ -127,8 +127,39 @@ html[data-theme="light"] {
 #install code { display: block; padding: var(--s-4) 0; color: var(--ink); font: 400 14px/1.7 var(--font-mono); overflow-wrap: anywhere; }
   footer.closing { height: auto; }
   footer.closing > .wrap { height: auto; grid-template-rows: auto auto; align-content: space-between; }
-@media (max-height: 700px) { .hero__window { display: none; } }
   .close__word { line-height: 1.15; }
+/* A short screen never lays one block over the next: each section keeps its screen count as a minimum and
+   grows when its words need more room — the system's own 640–1279 rule, applied at 1280+ too. Measured
+   before the change at 1440x620: why +214px, check +69, how +45, pricing +48 over the next block. */
+@media (min-width: 1280px) {
+  main > :is(section, .section), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100svh);
+    display: flex; flex-direction: column;
+  }
+  main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; }
+}
+/* the hero follows the same rule below 1280, where the system keeps its own fixed first screen */
+@media (max-width: 1279px) {
+  main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > :is(.hero, .section--hero) > .wrap { flex: 1 0 auto; height: auto; }
+}
+/* the hero hands the window exactly what the fold leaves (its 32svh floor pushed the hero 14px past the
+   screen at 1440x900 and 45px at 760); 96px is the least that still reads as a window */
+@media (min-width: 1280px) { .hero--centred .hero__window { min-height: 96px; } }
+/* The paid button's busy state reads as busy: spinner, progress cursor, dimmed fill. The label stays put —
+   swapping it to "Opening checkout…" moved the button 115px and re-flowed the whole action row. */
+.btn[aria-busy="true"] { position: relative; cursor: progress; background: color-mix(in oklab, var(--action) 86%, var(--ink)); }
+/* the spinner sits in the label's left padding, out of flow: the button keeps its width, the row its shape */
+.btn[aria-busy="true"]::before {
+  content: ""; position: absolute; left: 10px; top: 50%; margin-top: -6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, currentColor 30%, transparent); border-top-color: currentColor;
+  animation: ui-spin 700ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .btn[aria-busy="true"]::before { animation-duration: 2.4s; } }
+/* a mock in a flex column keeps its ratio instead of being squeezed by the row's height */
+.mock { flex: none; }
+#pricing .license > p { max-width: 62ch; }
 @media (max-width: 639px) {
   #check .checkrow { grid-template-columns: 1fr auto; } #check .checkrow .date { grid-column: 1; } #pricing .license { padding: 0; }
   .hero .pill { margin-bottom: var(--s-2); }
@@ -426,9 +457,15 @@ html[data-theme="light"] {
   function onPaddleEvent(ev) {
     if (!ev) { return; }
     var name = ev.name || (ev.data && ev.data.name) || "";
+    /* Every terminal event releases the button: the overlay is the progress indicator, not the button.
+       Leaving it armed here is what kept it on aria-busy="true" for the rest of the page's life. */
     if (name === "checkout.loaded") {
       clearWatchdog();
       if (fallback) { fallback.hidden = true; }
+      resetBuy();
+    } else if (name === "checkout.completed" || name === "checkout.closed" || name === "checkout.payment.failed") {
+      clearWatchdog();
+      resetBuy();
     } else if (name === "checkout.error" || name === "checkout.failed") {
       showFallback(name + ": " + (ev.detail || (ev.error && ev.error.detail) || ""));
     }
@@ -462,13 +499,12 @@ html[data-theme="light"] {
   }
 
   /* The click handler is bound whether or not Paddle loaded: the only paid entry point
-     must never be a dead button. When Paddle is missing the fallback (mailto + trial) shows. */
+     must never be a dead button. When Paddle is missing the fallback (mailto + trial) shows.
+     The label is not swapped while busy — the spinner and aria-busy say it, and a swap re-flowed the row. */
   function onBuy(e) {
     e.preventDefault();
     var btn = e.currentTarget;
-    if (!btn.getAttribute("data-label")) { btn.setAttribute("data-label", btn.textContent); }
     btn.setAttribute("aria-busy", "true");
-    btn.textContent = isZh ? "正在打开结账…" : "Opening checkout…";
     if (!window.Paddle || !window.Paddle.Initialize) {
       showFallback("paddle.js unavailable");
       return;
