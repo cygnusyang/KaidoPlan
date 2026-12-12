@@ -163,25 +163,15 @@ input::placeholder { color: var(--muted); opacity: 1; }
   }
   main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; }
 }
-/* The hero stays exactly one screen at every width, and the window takes what the fold leaves:
-   .hero-text was flex:0 1 auto, so the space under it never reached the window and the 96px floor
-   became the real height — 242px of empty ground under a 96px window at 1440x900. Growing the
-   column hands that space down; the window yields before the hero does. */
+/* The hero is at least one screen, and grows when its words need more room — never one screen by
+   force. .hero-text was flex:0 1 auto, so the space under it never reached the window and the 96px
+   floor became the real height (242px of empty ground under a 96px window at 1440x900); growing the
+   column hands that space down. A hard 100svh also squeezed the section's own padding-bottom out of
+   the box at 1024x768 (content 776 > 768), which is why that viewport used to need an exception. */
 @media (min-width: 640px) {
-  main > :is(.hero, .section--hero) { height: 100svh; min-height: 0; display: flex; flex-direction: column; }
+  main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
   main > :is(.hero, .section--hero) > .wrap { flex: 1 0 auto; height: auto; }
   .hero .hero-text { flex: 1 1 auto; min-height: 0; }
-}
-/* The hero is one screen only while it fits. At 1024x600 its content runs 167px past the fold, and
-   height:100svh spent that on the next block: the window's bottom sat 47px over the section heading,
-   measured at the heading's own midline with the shot as the hit test's topmost element. Under 700px of
-   viewport the hero goes back to a floor, not a ceiling.
-   1024x768 still overflows its own box by 8 / 25px and stays that way on purpose: raising the threshold
-   to 800 grew the hero to 840 (1.09 screens) while the window's bottom stayed at 776 — the 8px over the
-   fold did not move, it only hid the proxy metric behind 64px of extra cream. The overflow lands in the
-   next block's padding and no heading is touched, so it is recorded, not "fixed". */
-@media (min-width: 640px) and (max-height: 700px) {
-  main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; }
 }
 /* the hero hands the window exactly what the fold leaves (its 32svh floor pushed the hero 14px past the
    screen at 1440x900 and 45px at 760); 96px is the least that still reads as a window */
