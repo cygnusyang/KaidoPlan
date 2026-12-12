@@ -11,7 +11,7 @@
  * ## 口径 v2（2026-11-15 起）
  *
  * v1 在 DOMContentLoaded 立刻发 view，代价是分母不可信：打开又立刻关掉、
- * cmd+click 到后台标签、预渲染、自动化浏览器，全都算一次浏览；同一人反复点
+ * cmd+click 到后台标签、预渲染，全都算一次浏览；同一人反复点
  * 同一个按钮也每次都计数。分子虚高、分母也虚高，两个方向还不对称，算出的
  * 点击率既不可复现也不可比较。
  *
@@ -24,7 +24,10 @@
  * 2. **同一会话内同一个 (事件名, 位置) 只发一次**：以 sessionStorage 标记，
  *    标签页关闭即失效。指标语义因此从「点击数」变成「会话级转化率」，
  *    即「看过这个页面的会话里，有多少个点了下载」。
- * 3. **自动化环境整体不上报**：`navigator.webdriver` 为 true 直接退出。
+ * 3. **只在正式发布的 origin 上报**：本地预览、检查器和镜像站一律静默。
+ *    这是环境判断，不是访客身份判断：同一 origin 下检查器与真人走同一套代码。
+ *    早期版本用 `navigator.webdriver` 过滤自动化，会让页面对检查器采用另一套行为，
+ *    已移除；生产环境的机器人过滤属于服务端职责，不在页面代码里做。
  *
  * **历史数据是 v1 口径，不能与 v2 相加或直接比较。** 分界日期 2026-11-15，
  * 跨这条线做趋势时要么只用一侧，要么在查询里按日期切开分别算。
@@ -45,13 +48,10 @@
   // 又短到不会漏掉真正在扫首屏的人。
   var VIEW_DWELL_MS = 1000;
 
-  // 自动化浏览器不上报：无头 Chrome / Playwright 默认 navigator.webdriver 为 true。
-  // 不设 Cookie 不代表不能识别这类访问，它们本来就不是「人看到页面」。
-  var automated = false;
-  try {
-    automated = navigator.webdriver === true;
-  } catch (e) {}
-  if (automated) {
+  // 只给生产 origin 记数：本地预览、构建检查器和镜像站都不写生产数据。
+  // 判断依据是站点地址，不是浏览器类型——真人与自动化在同一地址上行为一致。
+  var LIVE_HOST = "kaidoplan.cygnusyang.top";
+  if (location.hostname !== LIVE_HOST) {
     window.kTrack = function () {};
     window.kRef = function () { return ""; };
     return;

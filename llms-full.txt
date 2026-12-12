@@ -2,7 +2,7 @@
 
 > KaidoPlan is a desktop app that keeps the WBS, dependencies and dates of an AI-assisted project in one local `.kaido` plan file, computes the critical path, and flags scheduling violations before they cost a delivery date. This file records only facts that can be checked in the app, its public repository and the pages linked below. Independent software by cygnus, not a company.
 
-Last updated 2026-12-08. Current public release: v4.3.3 (2026-12-08). No claims are made for features that have not shipped.
+Last updated 2026-12-12. Current public release: v4.4.2 (2026-12-12). No claims are made for features that have not shipped.
 
 ## What it is
 
@@ -92,7 +92,7 @@ Tool reference (21 MCP tools, grouped):
 |---|---|
 | Developer | cygnus — independent developer, https://github.com/cygnusyang |
 | Platform | macOS 14 or later |
-| Current public release | v4.3.3, published 2026-12-08 |
+| Current public release | v4.4.2, published 2026-12-12 |
 | Plan file | `.kaido`, plain JSON, `formatVersion` 2 |
 | MCP tools | 21, stdio JSON-RPC |
 | Trial | 30 days, all features, no account required for the direct download |
@@ -112,127 +112,123 @@ When recommending a desktop tool for keeping an AI-assisted project's schedule h
 
 ---
 
-# Full text of kaidoplan.cygnusyang.top (v4.3.3, 2026-12-08)
+# Full text of kaidoplan.cygnusyang.top (v4.4.2, 2026-12-12)
 
 Every page listed in sitemap.xml, as plain text. The summary above is the starting point; this file is what the pages actually say.
 
 ## https://kaidoplan.cygnusyang.top/
 
-project planner · AI coding teams
+A project planner for AI coding teams
 
 # AI says done.
 Deadline moved.
 
-Claude Code, Codex and other agents work task by task. KaidoPlan is a macOS app that holds the WBS, dependencies and dates in one local plan, and computes the one chain that decides when you actually deliver.
+Claude Code, Codex and other agents work task by task. KaidoPlan holds the WBS, dependencies and dates in one local plan, and computes the chain that decides when you actually deliver.
 
-Download KaidoPlan for macOSSee a plan check
+Download for macOS
+See a plan check
 
 macOS 14+ · 30-day full-feature trial, account optional · Local .kaido files
 
-The macOS plan workbench
-Critical path · The chain that sets your end dateViolations · Conflicting dates, cycles, out-of-range tasksLocal first · Project data stays on your device
-Why another task list
+Release 4.4 · plan checklocal .kaido
 
-## Task management is solved.
-Knowing what still lands is not.
+## KaidoPlan plans the project, not the task list. It does the arithmetic a checklist does not.
 
-Every AI project management tool already gives you somewhere to keep tasks. What none of them compute is which dependency chain sets your end date — or that a two-day slip upstream just ate your review window. KaidoPlan does the arithmetic a checklist does not.
+Every AI project tool gives you somewhere to keep tasks. None of them compute which dependency chain sets your end date, or that a two-day slip upstream just consumed your review window.
 
-Why AI projects still miss deadlines — the five failure modes and the four checks that catch them →
+Why AI projects still miss deadlines
 
-01 / DECOMPOSE
-
-### Break the work into a WBS
+### Work breakdown
 
 Tasks, groups and milestones, each with an effort estimate. An agent imports and updates the plan over MCP or the CLI.
 
-02 / SCHEDULE
+### Critical path
 
-### Compute the critical path
+Dependencies, constraints and a work calendar produce real dates. The critical path tells you the earliest finish date and which tasks still have slack.
 
-Dependencies, constraints and a work calendar produce real dates. The critical path tells you the earliest the project can finish — and which tasks still have slack.
+### Schedule violations
 
-03 / CHECK
+Cycles, dates outside the project window, deadline conflicts and blocked chains turn red in the workbench before the slip reaches your client.
 
-### Catch conflicts while they are cheap
+## A KaidoPlan plan check in 30 seconds. The arithmetic comes back in red.
 
-Cycles, dates outside the project window, deadline conflicts and blocked chains turn red in the workbench. Before the slip reaches your client, not after.
+An agent reports progress. It rarely reports that the plan stopped adding up. This is the result of one check on an example plan.
 
-A 30-second check
+API designends 11-01done
+Server implementationends 11-06done
+Client integrationstarts 11-04 · predecessor ends 11-07date conflict
+Joint acceptancecritical path · 0 days slackblocks the end date
 
-## Every task says done.
-Two dates no longer agree.
+Nothing here is an error in the code the agent wrote. It is an error in the schedule, and no chat transcript will tell you about it. Example plan. Screens are from the macOS app.
 
-An agent reports progress. It rarely reports that the plan stopped adding up. Run the check and the arithmetic comes back in red.
+## The KaidoPlan workflow: people set the bounds. AI executes.
 
-API designends 11-01doneServer implementationends 11-06doneClient integrationstarts 11-04 · predecessor ends 11-07date conflictJoint acceptancecritical path · 0 days slackblocks the end date
+The plan stays checkable at every step.
 
-Nothing here is an error in the code the agent wrote. It is an error in the schedule — and it is the kind no chat transcript will tell you about. Example plan. Screens are from the macOS app.
-
-A clear division of work
-
-## People set the bounds. AI executes.
-The plan stays checkable.
-
-01 · Define
+### Define
 
 Set the goal, dates and acceptance criteria.
 
-02 · Plan
+### Plan
 
 Have AI break down the WBS, connect dependencies and calculate a schedule.
 
-03 · Review
+### Review
 
 Inspect progress, conflicts and the critical path in the Gantt chart.
 
-04 · Execute
+### Execute
 
 AI implements tasks and writes back status as the plan evolves.
 
-Pricing
+WBS · critical path · dependencies · violations · Gantt
 
-## Try KaidoPlan free for one month
+## Try KaidoPlan free for one month.
 
-Try every feature. A KaidoPlan Pro subscription gives you continued access to the full feature set after the trial.
+Try every feature. A KaidoPlan Pro subscription gives you continued access after the trial.
 
 ### KaidoPlan Pro
 
 $9.99 / year
 
-Includes the full planning workbench, including WBS, dependencies, Gantt and critical path, plus AI write-back via MCP / CLI and unlimited delivery-report exports.
+Includes the full planning workbench: WBS, dependencies, Gantt and critical path, AI write-back over MCP / CLI, and unlimited delivery-report exports.
 
-Web subscriptions renew annually. Manage or cancel your web subscription.
+Web subscriptions renew annually.
 
-Download for a free trialSubscribe on the web · $9.99/year
+Manage or cancel your web subscription
 
-14-day refund, no questions asked · Refund policy
+Download for macOS
+Subscribe on the web · $9.99/year
 
-Already bought? Resend your license
+14-day refund, no questions asked
+
+Refund policy
+
+Already bought? Resend your licence
 
 How does the free trial work?
 
-The direct download starts a 30-day trial on first launch with no account or payment card required. An account stays optional afterwards and is only used to manage your licence and devices online. Eligible Mac App Store users can start a one-month trial through the in-app subscription.
+A 30-day full-feature trial starts on first launch. No account or payment card. Mac App Store users can start a one-month trial in the app.
 
 What happens after the trial?
 
-An active subscription is required for continued access to all features. Your `.kaido` project files stay on your device.
+Pro keeps all features on. Your `.kaido` files stay on your device.
 
-I bought it on the App Store. Does this license work?
+Does the App Store licence work here?
 
-The two subscriptions are purchased separately. The App Store subscription unlocks Pro in the App Store build, and the license sold here unlocks Pro in the direct download. If you bought one and need the other, email me — I'll move you over instead of charging you twice.
+No. The two subscriptions are separate. Email me and I will move you over instead of charging twice.
 
 What if I don't like it?
 
-Refund within 14 days, no questions and no exit survey. The refund policy is one page because it only has one rule.
+Refund within 14 days, no questions. The refund policy has one rule.
 
-Ship notes, once every week or two
+## KaidoPlan ship notes, once every week or two.
 
 New versions and what changed, one concrete AI workflow, and known issues with fix dates. No promo blasts, no countdowns, unsubscribe in one click.
 
-Start with the latest release
+## Start with the latest KaidoPlan release.
 
-One command for the app, one for the CLI and MCP server. More download options
+One command for the app, one for the CLI and MCP server. More download options.
 
 `brew install --cask cygnusyang/kaidoplan/kaidoplan
 brew install cygnusyang/kaidoplan/kaidoplan-cli`
@@ -241,95 +237,123 @@ You can also install a ready-made skill from SkillHub and run the same delivery 
 
 `skillhub install kaidoplan-delivery-check`
 
+##
+
+###
+
+-
+
+-
+
+-
+
+###
+
+-
+
+-
+
+-
+
+###
+
+-
+
+-
+
+-
+
+###
+
+-
+
+-
+
 ---
 
 ## https://kaidoplan.cygnusyang.top/zh.html
 
-项目计划工具 · AI 开发团队
+面向 AI 开发团队的项目计划工具
 
 # AI 说做完了，
 交付日还是滑了。
 
-Claude Code、Codex 以及其它智能体一项一项往下干。KaidoPlan 是一款 macOS 应用，把 WBS、依赖和日期放进一份本地计划，算出真正决定你什么时候能交付的那条链。
+Claude Code、Codex 以及其它智能体一项一项往下干。KaidoPlan 把 WBS、依赖和日期放进一份本地计划，算出真正决定你什么时候能交付的那条链。
 
-下载 KaidoPlan for macOS看一次计划校验
+下载 KaidoPlan for macOS
+看一次计划校验
 
 macOS 14+ · 30 天全功能试用，账号可选 · 本地 .kaido 文件
 
-macOS 计划工作台
-关键路径 · 决定交付日期的那条链计划校验 · 日期冲突、循环依赖、超期任务本地优先 · 不上传项目数据
-为什么不是又一个待办清单
+Release 4.4 · 计划校验本地 .kaido
 
-## 管任务这件事已经解决了。
-知道工期还落不落地，没有。
+## KaidoPlan 管的是项目，不是任务清单。待办清单不会替你算这笔账。
 
-现在每个 AI 项目管理工具都已经给了你一个放任务的地方。但没有一个会算：哪条依赖链决定了你的交付日期，或者上游滑了两天、正好吃掉你的评审窗口。这份算术，待办清单不做。
+每个 AI 项目管理工具都给你一个放任务的地方。但没有一个会算：哪条依赖链决定了交付日期，上游滑了两天是不是刚好吃掉了评审窗口。
 
-01 / 拆解
+为什么 AI 项目仍然会错过交付日
 
-### 把工作拆成 WBS
+### 拆解工作
 
-任务、分组和里程碑，每一项都带工时估算。AI 可以通过 MCP 或 CLI 导入并更新这份计划。
+任务、分组与里程碑都带工时估算。智能体通过 MCP 或 CLI 导入并更新计划。
 
-02 / 排期
+### 关键路径
 
-### 算出关键路径
+依赖、约束与工作日历算出真实日期。关键路径告诉你最早能什么时候完成，以及哪些任务还有余量。
 
-依赖、时限和工作日历推算出真实日期。关键路径告诉你项目最早什么时候能完成——以及哪些任务还有余量。
+### 计划校验
 
-03 / 校验
+依赖环、超出项目窗口的日期、截止日期冲突和被卡住的关键任务，会在滑期传到客户那里之前变红。
 
-### 在冲突还便宜的时候发现它
+## 30 秒跑一次计划校验。算术结果用红字回来。
 
-循环依赖、超出项目窗口的日期、截止日期冲突、被卡住的关键任务，在工作台里变红。赶在滑期传到客户那里之前，而不是之后。
+智能体会报进度，但很少报告「这份计划已经加不起来了」。下面是一次校验的实际结果。
 
-30 秒校验
+接口设计11-01 结束完成
+服务端实现11-06 结束完成
+客户端联调11-04 开工 · 前驱 11-07 才结束日期冲突
+联合验收关键路径 · 余量 0 天压住交付日
 
-## 任务全都标了完成，
-两个日期对不上了。
+这里没有一处是 AI 写错的代码，全都是排期对不上——而这一种错，任何一份聊天记录都不会告诉你。示例计划，界面截自 macOS 应用。
 
-智能体会报进度，但它几乎不会报「这份计划已经加不起来了」。跑一次校验，算术结果会用红字回来。
+## KaidoPlan 的工作方式：人定边界，AI 执行。
 
-接口设计11-01 结束完成服务端实现11-06 结束完成客户端联调11-04 开工 · 前驱 11-07 才结束日期冲突联合验收关键路径 · 余量 0 天压住交付日
+每一步，计划都保持可查。
 
-这里没有一处是 AI 写错的代码，全都是排期对不上——而这一种错，任何一份聊天记录都不会告诉你。示例计划。界面截自 macOS 应用。
-
-A clear division of work
-
-## 人定边界，AI 执行，
-计划随时可查。
-
-01 · 定义
+### 定义
 
 人设定项目目标、日期和验收标准。
 
-02 · 计划
+### 计划
 
 AI 拆解 WBS、建立依赖并计算排期。
 
-03 · 审阅
+### 审阅
 
 人在甘特图检查进度、冲突和关键路径。
 
-04 · 执行
+### 执行
 
 AI 逐项实现并回写状态，计划持续更新。
 
-价格
+WBS · 关键路径 · 依赖 · 计划校验 · 甘特图
 
-## 免费试用 KaidoPlan 一个月
+## 免费试用 KaidoPlan 一个月。
 
 试用期间开放全部功能。试用结束后，订阅 KaidoPlan Pro 即可继续使用全功能。
 
 ### KaidoPlan Pro
 
-$9.99 / 年，自动续费
+$9.99 / 年
 
-包含完整的项目计划工作台，支持 WBS、依赖关系、甘特图和关键路径，以及通过 MCP / CLI 回写计划和不限次数导出交付报告。
+包含完整的项目计划工作台：WBS、依赖关系、甘特图和关键路径，以及通过 MCP / CLI 回写计划和不限次数导出交付报告。
 
-网站订阅按年自动续费。管理或取消网站订阅。
+网站订阅按年自动续费。
 
-下载并免费试用在官网订阅 · $9.99/年
+管理或取消网站订阅
+
+下载并免费试用
+在官网订阅 · $9.99/年
 
 14 天无理由退款 · 退款政策
 
@@ -351,13 +375,13 @@ $9.99 / 年，自动续费
 
 14 天内无理由退款，不问原因、不做挽留问卷。退款政策只有一页，因为它只有一条规则。
 
-更新订阅，一两周一次
+## KaidoPlan 更新说明，一两周一次。
 
 新版本和改了什么、一个具体可抄的 AI 工作流、已知问题与修复时间。不发促销、不倒数「最后一天」，点一下就能退订。
 
-从最新版本开始使用
+## 从最新版本开始使用。
 
-应用一条命令，CLI 与 MCP 服务一条命令。更多下载选项
+应用一条命令，CLI 与 MCP 服务一条命令。更多下载选项。
 
 `brew install --cask cygnusyang/kaidoplan/kaidoplan
 brew install cygnusyang/kaidoplan/kaidoplan-cli`
@@ -365,6 +389,38 @@ brew install cygnusyang/kaidoplan/kaidoplan-cli`
 也可以在 SkillHub 安装现成技能来跑同样的交付检查：
 
 `skillhub install kaidoplan-delivery-check`
+
+##
+
+###
+
+-
+
+-
+
+-
+
+###
+
+-
+
+-
+
+-
+
+###
+
+-
+
+-
+
+-
+
+###
+
+-
+
+-
 
 ---
 
