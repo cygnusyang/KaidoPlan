@@ -36,11 +36,20 @@
     status.className = "resend-status" + (kind ? " is-" + kind : "");
   }
 
+  /* 与 subscribe.js 同一套：空邮箱和格式错才标 aria-invalid，请求失败不标。 */
+  function markInvalid(bad) {
+    if (!input) return;
+    if (bad) { input.setAttribute("aria-invalid", "true"); }
+    else { input.removeAttribute("aria-invalid"); }
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var email = (input.value || "").trim();
+    markInvalid(false);
     if (!email) {
       setStatus(copy.empty, "error");
+      markInvalid(true);
       input.focus();
       return;
     }
@@ -62,8 +71,10 @@
       .then(function (r) {
         if (r.status === 200) {
           setStatus(copy.sent, "ok");
+          markInvalid(false);
         } else if (r.status === 400) {
           setStatus(copy.bad, "error");
+          markInvalid(true);
         } else if (r.status === 429) {
           setStatus(copy.limit, "error");
         } else {

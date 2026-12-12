@@ -221,6 +221,11 @@ input::placeholder { color: var(--muted); opacity: 1; }
 }
 /* the phone frame insets by --s-4, not --s-6 */
 @media (max-width: 639px) { .hero__window > .ly-piece { top: var(--s-4); bottom: var(--s-4); } }
+/* the two form status lines already announce through role=status, but with no colour an error read
+   exactly like a success on the home page (site.css is not loaded here). --ok / --bad are the AA pair
+   the plan-check rows use, and the dark palette overrides them for the dark ground. */
+.subscribe-status.is-error, .resend-status.is-error { color: var(--bad, #a92233); }
+.subscribe-status.is-ok, .resend-status.is-ok { color: var(--ok, #14663f); }
 /* the title bar's two ends were two bare spans in a block, so they ran together as one word
    ("Release 4.4 - plan checklocal .kaido"); it is one row with the spacer between them */
 .d-win__bar { display: flex; align-items: center; gap: var(--s-2); }
@@ -347,8 +352,8 @@ input::placeholder { color: var(--muted); opacity: 1; }
           </div>
           <p class="t-small muted">14 天无理由退款 · <a class="link" href="refund-zh.html">退款政策</a></p>
           <details class="resend"><summary>已经买过了？重发授权文件</summary>
-            <form data-resend-form novalidate><label for="resend-email">结账时填写的邮箱<input id="resend-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label><button class="btn btn--secondary" type="submit">重发</button></form>
-            <p class="resend-status" role="status" aria-live="polite"></p>
+            <form data-resend-form novalidate><label for="resend-email">结账时填写的邮箱<input id="resend-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="resend-status" required></label><button class="btn btn--secondary" type="submit">重发</button></form>
+            <p class="resend-status" id="resend-status" role="status" aria-live="polite"></p>
           </details>
         </div></div>
       </div>
@@ -366,20 +371,20 @@ input::placeholder { color: var(--muted); opacity: 1; }
       <div class="section-head"><h2 id="updates-h">KaidoPlan 更新说明，一两周一次。</h2><p>新版本和改了什么、一个具体可抄的 AI 工作流、已知问题与修复时间。不发促销、不倒数「最后一天」，点一下就能退订。</p></div>
       <svg class="mock" viewBox="0 0 640 300" role="img" aria-label="更新说明示例卡：版本号、三条变更与一行已知问题">
         <rect x="1" y="1" width="638" height="298" rx="12" fill="#ffffff" stroke="#d9dee8" stroke-width="2"/>
-        <text x="28" y="48" font-family="JetBrains Mono, monospace" font-size="15" fill="#426be8">RELEASE NOTE · EXAMPLE</text>
+        <text x="28" y="48" font-family="JetBrains Mono, monospace" font-size="15" fill="#426be8">更新说明 · 示例</text>
         <text x="28" y="92" font-family="Host Grotesk, sans-serif" font-size="30" font-weight="600" fill="#11151d">v4.4.x</text>
         <path d="M28 112h584" stroke="#e6e9f0" stroke-width="2"/>
         <text x="28" y="148" font-family="Host Grotesk, sans-serif" font-size="17" fill="#11151d">智能体回写后，关键路径保留任务余量</text>
         <text x="28" y="180" font-family="Host Grotesk, sans-serif" font-size="17" fill="#11151d">计划校验列出依赖环与阻塞任务</text>
         <text x="28" y="212" font-family="Host Grotesk, sans-serif" font-size="17" fill="#11151d">本地 .kaido 文件无需账号即可打开</text>
         <rect x="28" y="236" width="584" height="38" rx="6" fill="#f5f6fa"/>
-        <text x="42" y="261" font-family="JetBrains Mono, monospace" font-size="14" fill="#39404c">Known issue: MCP write-back needs Pro · fix date 12-19</text>
+        <text x="42" y="261" font-family="JetBrains Mono, monospace" font-size="14" fill="#39404c">已知问题：MCP 回写需 Pro · 预计 12-19 修</text>
       </svg>
       <form class="subscribe" data-subscribe-form novalidate>
-        <label for="sub-email">邮箱<input id="sub-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label for="sub-email">邮箱<input id="sub-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="sub-status" required></label>
         <label for="sub-tool">你在用哪个智能体？<select id="sub-tool" name="tool"><option value="">请选择</option><option value="claude-code">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="other">其他</option></select></label>
         <button class="btn btn--primary" type="submit">订阅</button>
-        <p class="subscribe-status" role="status" aria-live="polite"></p>
+        <p class="subscribe-status" id="sub-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -394,7 +399,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
         <text x="28" y="106" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Downloading KaidoPlan.dmg</text>
         <text x="28" y="148" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install cygnusyang/kaidoplan/kaidoplan-cli</text>
         <text x="28" y="178" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installed kaidoplan-cli</text>
-        <text x="28" y="222" font-family="JetBrains Mono, monospace" font-size="14" fill="#aeb6c6">Terminal example · commands below are copyable</text>
+        <text x="28" y="222" font-family="JetBrains Mono, monospace" font-size="14" fill="#aeb6c6">终端示例 · 下方命令可复制</text>
       </svg>
       <div class="install-cmds">
         <code>brew install --cask cygnusyang/kaidoplan/kaidoplan<br>brew install cygnusyang/kaidoplan/kaidoplan-cli</code>

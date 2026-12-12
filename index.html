@@ -175,7 +175,11 @@ input::placeholder { color: var(--muted); opacity: 1; }
 /* The hero is one screen only while it fits. At 1024x600 its content runs 167px past the fold, and
    height:100svh spent that on the next block: the window's bottom sat 47px over the section heading,
    measured at the heading's own midline with the shot as the hit test's topmost element. Under 700px of
-   viewport the hero goes back to a floor, not a ceiling. */
+   viewport the hero goes back to a floor, not a ceiling.
+   1024x768 still overflows its own box by 8 / 25px and stays that way on purpose: raising the threshold
+   to 800 grew the hero to 840 (1.09 screens) while the window's bottom stayed at 776 — the 8px over the
+   fold did not move, it only hid the proxy metric behind 64px of extra cream. The overflow lands in the
+   next block's padding and no heading is touched, so it is recorded, not "fixed". */
 @media (min-width: 640px) and (max-height: 700px) {
   main > :is(.hero, .section--hero) { height: auto; min-height: 100svh; }
 }
@@ -226,6 +230,11 @@ input::placeholder { color: var(--muted); opacity: 1; }
 }
 /* the phone frame insets by --s-4, not --s-6 */
 @media (max-width: 639px) { .hero__window > .ly-piece { top: var(--s-4); bottom: var(--s-4); } }
+/* the two form status lines already announce through role=status, but with no colour an error read
+   exactly like a success on the home page (site.css is not loaded here). --ok / --bad are the AA pair
+   the plan-check rows use, and the dark palette overrides them for the dark ground. */
+.subscribe-status.is-error, .resend-status.is-error { color: var(--bad, #a92233); }
+.subscribe-status.is-ok, .resend-status.is-ok { color: var(--ok, #14663f); }
 /* the title bar's two ends were two bare spans in a block, so they ran together as one word
    ("Release 4.4 - plan checklocal .kaido"); it is one row with the spacer between them */
 .d-win__bar { display: flex; align-items: center; gap: var(--s-2); }
@@ -353,8 +362,8 @@ input::placeholder { color: var(--muted); opacity: 1; }
           <p class="t-small muted">14-day refund, no questions asked</p>
           <p class="t-small muted"><a class="link" href="refund.html">Refund policy</a></p>
           <details class="resend"><summary>Already bought? Resend your licence</summary>
-            <form data-resend-form novalidate><label for="resend-email">Email used at checkout<input id="resend-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label><button class="btn btn--secondary" type="submit">Resend</button></form>
-            <p class="resend-status" role="status" aria-live="polite"></p>
+            <form data-resend-form novalidate><label for="resend-email">Email used at checkout<input id="resend-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="resend-status" required></label><button class="btn btn--secondary" type="submit">Resend</button></form>
+            <p class="resend-status" id="resend-status" role="status" aria-live="polite"></p>
           </details>
         </div></div>
       </div>
@@ -382,10 +391,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
         <text x="42" y="261" font-family="JetBrains Mono, monospace" font-size="14" fill="#39404c">Known issue: MCP write-back needs Pro · fix date 12-19</text>
       </svg>
       <form class="subscribe" data-subscribe-form novalidate>
-        <label for="sub-email">Email<input id="sub-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label for="sub-email">Email<input id="sub-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="sub-status" required></label>
         <label for="sub-tool">Which agent do you use?<select id="sub-tool" name="tool"><option value="">Select an agent</option><option value="claude-code">Claude Code</option><option value="codex">Codex</option><option value="cursor">Cursor</option><option value="other">Other</option></select></label>
         <button class="btn btn--primary" type="submit">Get the notes</button>
-        <p class="subscribe-status" role="status" aria-live="polite"></p>
+        <p class="subscribe-status" id="sub-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
