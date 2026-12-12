@@ -158,6 +158,14 @@ input::placeholder { color: var(--muted); opacity: 1; }
   }
   main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; }
 }
+/* 页面比系统更紧。一屏一区块是构图习惯，不是契约 —— 内容只有半屏到三分之二屏时，它在三个区块里
+   留下 233–515px 空地，另两个一屏区块再各留 96px：1440×900 下 9,717px 的内容撑成 10,800px 的页。
+   区块改成各自取高，节奏交给内边距，内边距同时收一档（120/72 → 88/56）。首屏仍占满一屏。 */
+:root { --padt: 88px; --padb: 56px; }
+main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; }
+@media (max-width: 639px) {
+  :root { --padt: 64px; --padb: 40px; }
+}
 /* The hero stays exactly one screen at every width, and the window takes what the fold leaves:
    .hero-text was flex:0 1 auto, so the space under it never reached the window and the 96px floor
    became the real height — 242px of empty ground under a 96px window at 1440x900. Growing the
@@ -316,7 +324,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     </div></div>
   </section>
 
-  <section class="section" id="why" style="--h:2;--hm:2" aria-labelledby="why-h">
+  <section class="section" id="why" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head"><h2 id="why-h">KaidoPlan 管的是项目，不是任务清单。<span class="muted">待办清单不会替你算这笔账。</span></h2>
       <p>每个 AI 项目管理工具都给你一个放任务的地方。但没有一个会算：哪条依赖链决定了交付日期，上游滑了两天是不是刚好吃掉了评审窗口。</p></div>
@@ -330,7 +338,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     </div>
   </section>
 
-  <section class="section" id="check" style="--h:2;--hm:2" aria-labelledby="check-h">
+  <section class="section" id="check" aria-labelledby="check-h">
     <div class="wrap">
       <div class="section-head"><h2 id="check-h">30 秒跑一次计划校验。<span class="muted">算术结果用红字回来。</span></h2>
       <p>智能体会报进度，但很少报告「这份计划已经加不起来了」。下面是一次校验的实际结果。</p></div>
@@ -345,7 +353,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     </div>
   </section>
 
-  <section class="section" id="how" style="--h:2" aria-labelledby="how-h">
+  <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head"><h2 id="how-h">KaidoPlan 的工作方式：人定边界，AI 执行。</h2><p>每一步，计划都保持可查。</p></div>
       <div class="grid">

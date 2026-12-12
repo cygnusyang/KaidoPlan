@@ -163,6 +163,16 @@ input::placeholder { color: var(--muted); opacity: 1; }
   }
   main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; }
 }
+/* The page reads tighter than the system it is built on. One block per screen is a composition habit,
+   not a contract — and with content only a half to three quarters of a screen tall it left 233–515px of
+   empty ground inside three sections, plus 96px of slack in the two one-screen ones: 10,800px of page
+   for 9,717px of content at 1440x900. Sections now take their own height; the rhythm comes from the
+   padding, which is also one step tighter (120/72 → 88/56). The hero keeps its screen: it is full. */
+:root { --padt: 88px; --padb: 56px; }
+main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; }
+@media (max-width: 639px) {
+  :root { --padt: 64px; --padb: 40px; }
+}
 /* The hero is at least one screen, and grows when its words need more room — never one screen by
    force. .hero-text was flex:0 1 auto, so the space under it never reached the window and the 96px
    floor became the real height (242px of empty ground under a 96px window at 1440x900); growing the
@@ -319,7 +329,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     </div></div>
   </section>
 
-  <section class="section" id="why" style="--h:2;--hm:2" aria-labelledby="why-h">
+  <section class="section" id="why" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head"><h2 id="why-h">KaidoPlan plans the project, not the task list. <span class="muted">It does the arithmetic a checklist does not.</span></h2>
       <p>Every AI project tool gives you somewhere to keep tasks. None of them compute which dependency chain sets your end date, or that a two-day slip upstream just consumed your review window.</p></div>
@@ -333,7 +343,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     </div>
   </section>
 
-  <section class="section" id="check" style="--h:2;--hm:2" aria-labelledby="check-h">
+  <section class="section" id="check" aria-labelledby="check-h">
     <div class="wrap">
       <div class="section-head"><h2 id="check-h">A KaidoPlan plan check in 30 seconds. <span class="muted">The arithmetic comes back in red.</span></h2>
       <p>An agent reports progress. It rarely reports that the plan stopped adding up. This is the result of one check on an example plan.</p></div>
@@ -348,7 +358,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
     </div>
   </section>
 
-  <section class="section" id="how" style="--h:2" aria-labelledby="how-h">
+  <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head"><h2 id="how-h">The KaidoPlan workflow: people set the bounds. AI executes.</h2><p>The plan stays checkable at every step.</p></div>
       <div class="grid">
