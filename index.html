@@ -268,6 +268,14 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 .d-win__bar { display: flex; align-items: center; gap: var(--s-2); }
 .d-win__bar .sp { flex: 1; }
 .d-win__dots { display: none; }
+/* The feature and workflow rows drop their boxes: one hairline above each column, so three or four
+   items read as a single editorial row instead of three or four tiles. Removing a box is the cheapest
+   way to stop a page looking assembled from components. */
+#why .card, #how .card {
+  background: none; border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; padding: var(--s-5) 0 0; gap: var(--s-3);
+}
+#why .card-icon, #how .card-icon { margin-bottom: var(--s-3); }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
@@ -312,7 +320,7 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <p class="pill">A project planner for AI coding teams</p>
-        <h1 id="hero-h"><span class="ly-mark" aria-hidden="true"></span> AI says done.<br>Deadline moved.</h1>
+        <h1 id="hero-h">AI says done.<br>Deadline moved.</h1>
         <p class="hero__lead">Claude Code, Codex and other agents work task by task. KaidoPlan holds the WBS, dependencies and dates in one local plan, and computes the chain that decides when you actually deliver.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="hero">Download for macOS</a>

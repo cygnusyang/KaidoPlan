@@ -263,6 +263,14 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 .d-win__bar { display: flex; align-items: center; gap: var(--s-2); }
 .d-win__bar .sp { flex: 1; }
 .d-win__dots { display: none; }
+/* The feature and workflow rows drop their boxes: one hairline above each column, so three or four
+   items read as a single editorial row instead of three or four tiles. Removing a box is the cheapest
+   way to stop a page looking assembled from components. */
+#why .card, #how .card {
+  background: none; border: 0; border-top: 1px solid var(--line);
+  border-radius: 0; padding: var(--s-5) 0 0; gap: var(--s-3);
+}
+#why .card-icon, #how .card-icon { margin-bottom: var(--s-3); }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
