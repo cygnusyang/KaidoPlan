@@ -94,17 +94,29 @@
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.04em;
 }
+/* Two real grounds. light keeps the shipped look (a shade off white, not white: the old
+   light block sat 1.08:1 from the dark one, so the toggle changed nothing); dark inverts the
+   page palette and the action, so white button labels become ink on a pale blue. */
 html[data-theme="light"] {
-  --p-bg: #ffffff; --p-surface: #ffffff; --p-ink: #11151d; --p-muted: #39404c; --p-accent: #2f56d4; --p-action: #2f56d4;
-  --p-inv-bg: #11151d;
+  --p-bg: #f5f6fa; --p-surface: #ffffff; --p-ink: #11151d; --p-muted: #39404c;
+  --p-accent: #426be8; --p-accent-ink: #ffffff; --p-action: #426be8; --p-action-ink: #ffffff;
+  --p-inv-bg: #11151d; --p-inv-surface: #1b222e; --p-inv-ink: #f5f6fa; --p-inv-muted: #aeb6c6;
+  --p-inv-accent: #6d8ff5; --p-inv-accent-ink: #ffffff; --p-inv-action: #6d8ff5; --p-inv-action-ink: #ffffff;
+}
+html[data-theme="dark"] {
+  --p-bg: #11151d; --p-surface: #1b222e; --p-ink: #f5f6fa; --p-muted: #aeb6c6;
+  --p-accent: #8aa6f8; --p-accent-ink: #11151d; --p-action: #8aa6f8; --p-action-ink: #11151d;
+  --p-inv-bg: #f5f6fa; --p-inv-surface: #ffffff; --p-inv-ink: #11151d; --p-inv-muted: #39404c;
+  --p-inv-accent: #2f56d4; --p-inv-accent-ink: #ffffff; --p-inv-action: #2f56d4; --p-inv-action-ink: #ffffff;
+  --ok: #6fd39a; --bad: #ff8a9b;   /* 深底上 #14663f / #a92233 只有 2.58:1 */
 }
 #check .checklist { display: grid; border-top: 0; }
 #check .checkrow { display: grid; grid-template-columns: 1.2fr 1.4fr .8fr; gap: var(--s-4); align-items: center; padding: var(--s-2) 0; min-height: 44px; border-bottom: 1px solid var(--line); font-size: var(--t-body); }
 #check .checkrow > span { display: flex; align-items: center; min-height: 28px; }
 #check .checkrow .date { color: var(--muted); font-family: var(--font-mono); font-size: var(--t-small); }
 #check .verdict { justify-self: end; font-size: var(--t-small); font-weight: 500; }
-#check .verdict.ok { color: #14663f; }
-#check .verdict.bad { color: #a92233; }
+#check .verdict.ok { color: var(--ok, #14663f); }
+#check .verdict.bad { color: var(--bad, #a92233); }
 #check .checknote { margin-top: var(--s-5); color: var(--muted); }
 .card-icon { width: 28px; height: 28px; margin-bottom: var(--s-4); color: var(--accent); }
 .ui-shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
@@ -119,9 +131,12 @@ html[data-theme="light"] {
 #pricing .faq details { border-top: 1px solid var(--line); padding-top: var(--s-3); }
 #pricing .faq summary, #pricing .resend > summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
 #pricing .faq p { color: var(--muted); max-width: 62ch; }
-#pricing .resend, #updates .subscribe { display: grid; gap: var(--s-4); }
+#pricing .resend { display: block; }
+#pricing .resend > * + * { margin-top: var(--s-4); }
+#updates .subscribe { display: grid; gap: var(--s-4); }
 #pricing .resend form, #updates .subscribe form { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: end; }
 #pricing .resend label, #updates .subscribe label { display: grid; gap: 6px; font-size: var(--t-small); }
+input::placeholder { color: var(--muted); opacity: 1; }
 #pricing .resend input, #updates .subscribe input, #updates .subscribe select { height: 48px; padding: 0 var(--s-3); border: 1px solid var(--line-strong, var(--line)); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: 400 var(--t-body) var(--font-text); }
 #install .install-cmds { display: grid; gap: var(--s-4); }
 #install code { display: block; padding: var(--s-4) 0; color: var(--ink); font: 400 14px/1.7 var(--font-mono); overflow-wrap: anywhere; }
@@ -138,10 +153,14 @@ html[data-theme="light"] {
   }
   main > :is(section, .section) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; }
 }
-/* the hero follows the same rule below 1280, where the system keeps its own fixed first screen */
-@media (max-width: 1279px) {
-  main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+/* The hero stays exactly one screen at every width, and the window takes what the fold leaves:
+   .hero-text was flex:0 1 auto, so the space under it never reached the window and the 96px floor
+   became the real height — 242px of empty ground under a 96px window at 1440x900. Growing the
+   column hands that space down; the window yields before the hero does. */
+@media (min-width: 640px) {
+  main > :is(.hero, .section--hero) { height: 100svh; min-height: 0; display: flex; flex-direction: column; }
   main > :is(.hero, .section--hero) > .wrap { flex: 1 0 auto; height: auto; }
+  .hero .hero-text { flex: 1 1 auto; min-height: 0; }
 }
 /* the hero hands the window exactly what the fold leaves (its 32svh floor pushed the hero 14px past the
    screen at 1440x900 and 45px at 760); 96px is the least that still reads as a window */
@@ -206,7 +225,7 @@ html[data-theme="light"] {
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="./" lang="en">English</a>
-      <button type="button" class="nav__link theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="切换到亮色">◐</button>
+      <button type="button" class="nav__link theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="深色主题">◐</button>
       <a class="btn btn--primary" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="nav">下载 macOS 应用</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -557,6 +576,7 @@ html[data-theme="light"] {
   }
 })();
 </script>
+<script src="nav-a11y.js" defer></script>
 <script src="analytics.js" defer></script>
 <script src="resend.js" defer></script>
 <script src="subscribe.js" defer></script>
