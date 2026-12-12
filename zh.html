@@ -271,6 +271,62 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
   border-radius: 0; padding: var(--s-5) 0 0; gap: var(--s-3);
 }
 #why .card-icon, #how .card-icon { margin-bottom: var(--s-3); }
+/* 1024+: the hero reads left to right — words in the left column, the workbench in the right one.
+   Centred, it spent 340px of bare ground either side of a 748px column at 1440 and stacked the window
+   under the words, so the fold cut the window in half. The window now hugs the shot (a static piece)
+   instead of being a frame the shot floats inside; a frame that fits its shot needs no fade at the
+   foot, so the mask goes with it. Below 1024 the centred composition stays: it is the one case where
+   one column is the honest layout. */
+@media (min-width: 1024px) {
+  .hero--aside > .wrap > .hero-text {
+    display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: center; column-gap: clamp(28px, 4vw, 72px);
+  }
+  /* the block display dropped the grid's gap and every line sat on the one above it; a left-aligned
+     column keeps the same rhythm the centred one had */
+  .hero--aside .hero__c { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4);
+                          text-align: left; max-width: none; margin-inline: 0; }
+  /* the hero no longer claims a whole screen: at 900px tall a 445px composition floated with 227px of
+     bare ground above and below it, which is the same air this page just spent a pass removing */
+  main > :is(.hero, .section--hero).hero--aside { min-height: 0; }
+  .hero--aside h1 { max-width: none; font-size: clamp(44px, 4.6vw, 68px); }
+  .hero--aside .hero__lead { max-width: 46ch; }
+  .hero--aside .btn-row { justify-content: flex-start; }
+  .hero--aside .hero__window {
+    flex: none; min-height: 0; height: auto; margin-top: 0; overflow: visible;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .hero--aside .hero__window > .ly-piece {
+    position: static; transform: none; left: auto; top: auto; width: auto; margin: var(--s-5);
+  }
+}
+/* 1024+: the three proof sections put their evidence beside the argument instead of under it. Each
+   shot used to run the full wrap — 1280 CSS px from a 1280px source, one image pixel per CSS pixel and
+   half a pixel per device pixel on a Retina screen. At 58% of the wrap the same source carries roughly
+   twice the density, and the page stops being three full-bleed screenshots stacked between headlines. */
+@media (min-width: 1024px) {
+  .section--split .split__body {
+    display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: clamp(28px, 3.4vw, 64px); align-items: start;
+  }
+  .section--split .split__text { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
+  .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .section--split .split__text .checklist { margin: 0; }
+  .section--split .split__shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+  .section--split .split__shot .ui-shot { width: 100%; }
+}
+/* the columns balance by centre rather than by top: a 400px table beside a 330px shot left the shot
+   hanging at the top of a tall column */
+/* the four workflow steps go two up: stacked in a 42% column they ran 700px against a 400px shot,
+   and the fourth step fell below the fold while the third was still on screen */
+@media (min-width: 1024px) {
+  .section--split .split__body { align-items: center; }
+  #how .split__text > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+  /* .card.span-3 still asks for three of twelve columns and pushed every step onto its own row */
+  #how .split__text > .grid > .card { grid-column: auto; }
+  /* the check table is three columns of text and needs the room: 48/52 measured 470 vs 330 */
+  #check .split__body { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
@@ -311,7 +367,7 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--centred hero--aside" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <p class="pill">面向 AI 开发团队的项目计划工具</p>
@@ -332,46 +388,49 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
     </div></div>
   </section>
 
-  <section class="section" id="why" aria-labelledby="why-h">
+  <section class="section section--split" id="why" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head"><h2 id="why-h">KaidoPlan 管的是项目，不是任务清单。<span class="muted">待办清单不会替你算这笔账。</span></h2>
       <p>每个 AI 项目管理工具都给你一个放任务的地方。但没有一个会算：哪条依赖链决定了交付日期，上游滑了两天是不是刚好吃掉了评审窗口。</p></div>
+      <div class="split__body"><div class="split__text">
       <a class="link" href="qa/why-ai-projects-miss-deadlines.html">为什么 AI 项目仍然会错过交付日</a>
       <div class="grid">
         <article class="card card--row span-4"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4" width="22" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h12M8 15h9M8 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>拆解工作</h3><p>任务、分组与里程碑都带工时估算。智能体通过 MCP 或 CLI 导入并更新计划。</p></article>
         <article class="card card--row span-4"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21h20M6 17h5v4H6zM13 11h5v10h-5zM20 6h4v15h-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><h3>关键路径</h3><p>依赖、约束与工作日历算出真实日期。关键路径告诉你最早能什么时候完成，以及哪些任务还有余量。</p></article>
         <article class="card card--row span-4"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l11 20H3L14 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 10v6M14 19h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>计划校验</h3><p>依赖环、超出项目窗口的日期、截止日期冲突和被卡住的关键任务，会在滑期传到客户那里之前变红。</p></article>
-        <div class="span-12"><img class="ui-shot" src="assets/workbench-wbs.webp" alt="KaidoPlan 任务表，显示工作项、前驱与完成状态" width="1280" height="730" loading="lazy"></div>
-      </div>
+        
+      </div></div><figure class="split__shot"><img class="ui-shot" src="assets/workbench-wbs.webp" alt="KaidoPlan 任务表，显示工作项、前驱与完成状态" width="1280" height="730" loading="lazy"></figure></div>
     </div>
   </section>
 
-  <section class="section" id="check" aria-labelledby="check-h">
+  <section class="section section--split" id="check" aria-labelledby="check-h">
     <div class="wrap">
       <div class="section-head"><h2 id="check-h">30 秒跑一次计划校验。<span class="muted">算术结果用红字回来。</span></h2>
       <p>智能体会报进度，但很少报告「这份计划已经加不起来了」。下面是一次校验的实际结果。</p></div>
+      <div class="split__body"><div class="split__text">
       <div class="checklist" role="table" aria-label="示例计划校验结果">
         <div class="checkrow" role="row"><span class="task" role="cell">接口设计</span><span class="date" role="cell">11-01 结束</span><span class="verdict ok" role="cell">完成</span></div>
         <div class="checkrow" role="row"><span class="task" role="cell">服务端实现</span><span class="date" role="cell">11-06 结束</span><span class="verdict ok" role="cell">完成</span></div>
         <div class="checkrow" role="row"><span class="task" role="cell">客户端联调</span><span class="date" role="cell">11-04 开工 · 前驱 11-07 才结束</span><span class="verdict bad" role="cell">日期冲突</span></div>
         <div class="checkrow" role="row"><span class="task" role="cell">联合验收</span><span class="date" role="cell">关键路径 · 余量 0 天</span><span class="verdict bad" role="cell">压住交付日</span></div>
       </div>
-      <img class="ui-shot" src="assets/workbench-violations.webp" alt="KaidoPlan 计划校验，冲突项显示在依赖链旁边" width="1280" height="730" loading="lazy">
-      <p class="checknote">这里没有一处是 AI 写错的代码，全都是排期对不上——而这一种错，任何一份聊天记录都不会告诉你。<span class="muted">示例计划，界面截自 macOS 应用。</span></p>
+      
+      <p class="checknote">这里没有一处是 AI 写错的代码，全都是排期对不上——而这一种错，任何一份聊天记录都不会告诉你。<span class="muted">示例计划，界面截自 macOS 应用。</span></p></div><figure class="split__shot"><img class="ui-shot" src="assets/workbench-violations.webp" alt="KaidoPlan 计划校验，冲突项显示在依赖链旁边" width="1280" height="730" loading="lazy"></figure></div>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-h">
+  <section class="section section--split" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head"><h2 id="how-h">KaidoPlan 的工作方式：人定边界，AI 执行。</h2><p>每一步，计划都保持可查。</p></div>
+      <div class="split__body"><div class="split__text">
       <div class="grid">
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 8v7l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>定义</h3><p>人设定项目目标、日期和验收标准。</p></article>
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h18v16H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 11h10M9 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>计划</h3><p>AI 拆解 WBS、建立依赖并计算排期。</p></article>
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg><h3>审阅</h3><p>人在甘特图检查进度、冲突和关键路径。</p></article>
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14h14M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 5v18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>执行</h3><p>AI 逐项实现并回写状态，计划持续更新。</p></article>
-      </div>
-      <img class="ui-shot" src="assets/workbench-gantt.webp" alt="KaidoPlan 甘特图展示依赖链与任务日期" width="1280" height="730" loading="lazy">
-      <p class="t-label">WBS · 关键路径 · 依赖 · 计划校验 · 甘特图</p>
+      </div></div><figure class="split__shot"><img class="ui-shot" src="assets/workbench-gantt.webp" alt="KaidoPlan 甘特图展示依赖链与任务日期" width="1280" height="730" loading="lazy"><p class="t-label">WBS · 关键路径 · 依赖 · 计划校验 · 甘特图</p></figure></div>
+      
+      
     </div>
   </section>
 

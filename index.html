@@ -276,6 +276,62 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
   border-radius: 0; padding: var(--s-5) 0 0; gap: var(--s-3);
 }
 #why .card-icon, #how .card-icon { margin-bottom: var(--s-3); }
+/* 1024+: the hero reads left to right — words in the left column, the workbench in the right one.
+   Centred, it spent 340px of bare ground either side of a 748px column at 1440 and stacked the window
+   under the words, so the fold cut the window in half. The window now hugs the shot (a static piece)
+   instead of being a frame the shot floats inside; a frame that fits its shot needs no fade at the
+   foot, so the mask goes with it. Below 1024 the centred composition stays: it is the one case where
+   one column is the honest layout. */
+@media (min-width: 1024px) {
+  .hero--aside > .wrap > .hero-text {
+    display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    align-items: center; column-gap: clamp(28px, 4vw, 72px);
+  }
+  /* the block display dropped the grid's gap and every line sat on the one above it; a left-aligned
+     column keeps the same rhythm the centred one had */
+  .hero--aside .hero__c { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4);
+                          text-align: left; max-width: none; margin-inline: 0; }
+  /* the hero no longer claims a whole screen: at 900px tall a 445px composition floated with 227px of
+     bare ground above and below it, which is the same air this page just spent a pass removing */
+  main > :is(.hero, .section--hero).hero--aside { min-height: 0; }
+  .hero--aside h1 { max-width: none; font-size: clamp(44px, 4.6vw, 68px); }
+  .hero--aside .hero__lead { max-width: 46ch; }
+  .hero--aside .btn-row { justify-content: flex-start; }
+  .hero--aside .hero__window {
+    flex: none; min-height: 0; height: auto; margin-top: 0; overflow: visible;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .hero--aside .hero__window > .ly-piece {
+    position: static; transform: none; left: auto; top: auto; width: auto; margin: var(--s-5);
+  }
+}
+/* 1024+: the three proof sections put their evidence beside the argument instead of under it. Each
+   shot used to run the full wrap — 1280 CSS px from a 1280px source, one image pixel per CSS pixel and
+   half a pixel per device pixel on a Retina screen. At 58% of the wrap the same source carries roughly
+   twice the density, and the page stops being three full-bleed screenshots stacked between headlines. */
+@media (min-width: 1024px) {
+  .section--split .split__body {
+    display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: clamp(28px, 3.4vw, 64px); align-items: start;
+  }
+  .section--split .split__text { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
+  .section--split .split__text > .grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .section--split .split__text .checklist { margin: 0; }
+  .section--split .split__shot { margin: 0; display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+  .section--split .split__shot .ui-shot { width: 100%; }
+}
+/* the columns balance by centre rather than by top: a 400px table beside a 330px shot left the shot
+   hanging at the top of a tall column */
+/* the four workflow steps go two up: stacked in a 42% column they ran 700px against a 400px shot,
+   and the fourth step fell below the fold while the third was still on screen */
+@media (min-width: 1024px) {
+  .section--split .split__body { align-items: center; }
+  #how .split__text > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+  /* .card.span-3 still asks for three of twelve columns and pushed every step onto its own row */
+  #how .split__text > .grid > .card { grid-column: auto; }
+  /* the check table is three columns of text and needs the room: 48/52 measured 470 vs 330 */
+  #check .split__body { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
@@ -316,7 +372,7 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 </header>
 
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--centred hero--aside" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <p class="pill">A project planner for AI coding teams</p>
@@ -337,46 +393,49 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
     </div></div>
   </section>
 
-  <section class="section" id="why" aria-labelledby="why-h">
+  <section class="section section--split" id="why" aria-labelledby="why-h">
     <div class="wrap">
       <div class="section-head"><h2 id="why-h">KaidoPlan plans the project, not the task list. <span class="muted">It does the arithmetic a checklist does not.</span></h2>
       <p>Every AI project tool gives you somewhere to keep tasks. None of them compute which dependency chain sets your end date, or that a two-day slip upstream just consumed your review window.</p></div>
+      <div class="split__body"><div class="split__text">
       <a class="link" href="qa/why-ai-projects-miss-deadlines.html">Why AI projects still miss deadlines</a>
       <div class="grid">
         <article class="card card--row span-4"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="4" width="22" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10h12M8 15h9M8 20h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>Work breakdown</h3><p>Tasks, groups and milestones, each with an effort estimate. An agent imports and updates the plan over MCP or the CLI.</p></article>
         <article class="card card--row span-4"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 21h20M6 17h5v4H6zM13 11h5v10h-5zM20 6h4v15h-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><h3>Critical path</h3><p>Dependencies, constraints and a work calendar produce real dates. The critical path tells you the earliest finish date and which tasks still have slack.</p></article>
         <article class="card card--row span-4"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3l11 20H3L14 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 10v6M14 19h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Schedule violations</h3><p>Cycles, dates outside the project window, deadline conflicts and blocked chains turn red in the workbench before the slip reaches your client.</p></article>
-        <div class="span-12"><img class="ui-shot" src="assets/workbench-wbs.webp" alt="KaidoPlan task table showing numbered work items, predecessors and completion state" width="1280" height="730" loading="lazy"></div>
-      </div>
+        
+      </div></div><figure class="split__shot"><img class="ui-shot" src="assets/workbench-wbs.webp" alt="KaidoPlan task table showing numbered work items, predecessors and completion state" width="1280" height="730" loading="lazy"></figure></div>
     </div>
   </section>
 
-  <section class="section" id="check" aria-labelledby="check-h">
+  <section class="section section--split" id="check" aria-labelledby="check-h">
     <div class="wrap">
       <div class="section-head"><h2 id="check-h">A KaidoPlan plan check in 30 seconds. <span class="muted">The arithmetic comes back in red.</span></h2>
       <p>An agent reports progress. It rarely reports that the plan stopped adding up. This is the result of one check on an example plan.</p></div>
+      <div class="split__body"><div class="split__text">
       <div class="checklist" role="table" aria-label="Example plan check result">
         <div class="checkrow" role="row"><span class="task" role="cell">API design</span><span class="date" role="cell">ends 11-01</span><span class="verdict ok" role="cell">done</span></div>
         <div class="checkrow" role="row"><span class="task" role="cell">Server implementation</span><span class="date" role="cell">ends 11-06</span><span class="verdict ok" role="cell">done</span></div>
         <div class="checkrow" role="row"><span class="task" role="cell">Client integration</span><span class="date" role="cell">starts 11-04 · predecessor ends 11-07</span><span class="verdict bad" role="cell">date conflict</span></div>
         <div class="checkrow" role="row"><span class="task" role="cell">Joint acceptance</span><span class="date" role="cell">critical path · 0 days slack</span><span class="verdict bad" role="cell">blocks the end date</span></div>
       </div>
-      <img class="ui-shot" src="assets/workbench-violations.webp" alt="KaidoPlan plan check showing violations beside the dependency chain" width="1280" height="730" loading="lazy">
-      <p class="checknote">Nothing here is an error in the code the agent wrote. It is an error in the schedule, and no chat transcript will tell you about it. <span class="muted">Example plan. Screens are from the macOS app.</span></p>
+      
+      <p class="checknote">Nothing here is an error in the code the agent wrote. It is an error in the schedule, and no chat transcript will tell you about it. <span class="muted">Example plan. Screens are from the macOS app.</span></p></div><figure class="split__shot"><img class="ui-shot" src="assets/workbench-violations.webp" alt="KaidoPlan plan check showing violations beside the dependency chain" width="1280" height="730" loading="lazy"></figure></div>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-h">
+  <section class="section section--split" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="section-head"><h2 id="how-h">The KaidoPlan workflow: people set the bounds. AI executes.</h2><p>The plan stays checkable at every step.</p></div>
+      <div class="split__body"><div class="split__text">
       <div class="grid">
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 8v7l5 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>Define</h3><p>Set the goal, dates and acceptance criteria.</p></article>
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 6h18v16H5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 11h10M9 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>Plan</h3><p>Have AI break down the WBS, connect dependencies and calculate a schedule.</p></article>
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg><h3>Review</h3><p>Inspect progress, conflicts and the critical path in the Gantt chart.</p></article>
         <article class="card span-3"><svg class="card-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 14h14M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 5v18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><h3>Execute</h3><p>AI implements tasks and writes back status as the plan evolves.</p></article>
-      </div>
-      <img class="ui-shot" src="assets/workbench-gantt.webp" alt="KaidoPlan Gantt chart showing a dependency chain and task dates" width="1280" height="730" loading="lazy">
-      <p class="t-label">WBS · critical path · dependencies · violations · Gantt</p>
+      </div></div><figure class="split__shot"><img class="ui-shot" src="assets/workbench-gantt.webp" alt="KaidoPlan Gantt chart showing a dependency chain and task dates" width="1280" height="730" loading="lazy"><p class="t-label">WBS · critical path · dependencies · violations · Gantt</p></figure></div>
+      
+      
     </div>
   </section>
 
