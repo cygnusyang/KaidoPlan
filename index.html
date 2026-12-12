@@ -332,6 +332,23 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
   /* the check table is three columns of text and needs the room: 48/52 measured 470 vs 330 */
   #check .split__body { grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); }
 }
+/* the same two moves as BitCoffer, for the same two reasons: a 590px column stacks icon over title
+   over text and runs 660 against a 408 shot, and the licence block sat in two full-width rows with a
+   144px gap and the right half of both empty. */
+@media (min-width: 1024px) {
+  #why .split__text .card--row {
+    display: grid; grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: var(--s-4); row-gap: var(--s-2); align-items: start;
+  }
+  #why .split__text .card--row > .card-icon { grid-column: 1; grid-row: 1; margin: 0; }
+  #why .split__text .card--row > :is(h3, p) { grid-column: 2; }
+  #pricing > .wrap { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+                     column-gap: clamp(28px, 3.4vw, 64px); align-items: start; }
+  #pricing .group, #pricing .faq { min-width: 0; }
+  /* same 52/48 as BitCoffer's three-item list: the check list and its shot end within 60px of
+     each other instead of the shot hanging 126px below the first line */
+  #why .split__body { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); }
+}
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
@@ -439,7 +456,7 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
     </div>
   </section>
 
-  <section class="section g2 pricing" id="pricing" aria-labelledby="pricing-h">
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head"><h2 id="pricing-h">Try KaidoPlan free for one month.</h2><p>Try every feature. A KaidoPlan Pro subscription gives you continued access after the trial.</p></div>
