@@ -4,7 +4,14 @@
 
 Claude Code and Codex do the work; KaidoPlan keeps the WBS, dependencies, schedule and progress in one plan both sides can inspect.
 
-**[Download for macOS](https://github.com/cygnusyang/KaidoPlan/releases/latest)** · **[Website](https://kaidoplan.cygnusyang.top/?utm_source=github-readme)** · **[中文](https://kaidoplan.cygnusyang.top/zh.html)** · **[Privacy](https://kaidoplan.cygnusyang.top/privacy.html)**
+**Install (macOS 14+) — copy one line:**
+
+```bash
+brew install --cask cygnusyang/kaidoplan/kaidoplan
+brew install cygnusyang/kaidoplan/kaidoplan-cli
+```
+
+**[Download for macOS](https://github.com/cygnusyang/KaidoPlan/releases/latest)** · **[Documentation](https://kaidoplan.cygnusyang.top/docs/index.html)** · **[Website](https://kaidoplan.cygnusyang.top/?utm_source=github-readme)** · **[中文](https://kaidoplan.cygnusyang.top/zh.html)** · **[Discussions](https://github.com/cygnusyang/KaidoPlan/discussions)** · **[Privacy](https://kaidoplan.cygnusyang.top/privacy.html)**
 
 macOS 14 (Sonoma) or later · universal binary (Apple silicon and Intel) · plans are local `.kaido` files
 
@@ -18,23 +25,11 @@ Start with the [prebuilt macOS download](https://github.com/cygnusyang/KaidoPlan
 
 Why plans slip in AI projects? [A short breakdown](https://kaidoplan.cygnusyang.top/qa/why-ai-projects-miss-deadlines.html?utm_source=github-readme).
 
-## Install
-
-**Homebrew** — one command, keeps the app updated:
-
-```
-brew install --cask cygnusyang/kaidoplan/kaidoplan
-```
-
-**Or download** `KaidoPlan-vX.Y.Z.dmg` from the [latest release](https://github.com/cygnusyang/KaidoPlan/releases/latest) and drag it to Applications.
+No Homebrew? Download `KaidoPlan-vX.Y.Z.dmg` from the [latest release](https://github.com/cygnusyang/KaidoPlan/releases/latest) and drag it to Applications.
 
 ## CLI and MCP server
 
-`kaidoplan` (CLI) and `kaidoplan-mcp` (MCP server) let AI agents read plans; KaidoPlan Pro unlocks write-back through the same tools:
-
-```
-brew install cygnusyang/kaidoplan/kaidoplan-cli
-```
+`kaidoplan` (CLI) and `kaidoplan-mcp` (MCP server) let AI agents read plans; KaidoPlan Pro unlocks write-back through the same tools. Install with the second command above.
 
 ## Pricing
 
