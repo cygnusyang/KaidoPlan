@@ -4,7 +4,7 @@
 
 Claude Code and Codex do the work; KaidoPlan keeps the WBS, dependencies, schedule and progress in one plan both sides can inspect.
 
-**[Download for macOS](https://github.com/cygnusyang/KaidoPlan/releases/latest)** · **[Website](https://kaidoplan.cygnusyang.top/)** · **[中文](https://kaidoplan.cygnusyang.top/zh.html)** · **[Privacy](https://kaidoplan.cygnusyang.top/privacy.html)**
+**[Download for macOS](https://github.com/cygnusyang/KaidoPlan/releases/latest)** · **[Website](https://kaidoplan.cygnusyang.top/?utm_source=github-readme)** · **[中文](https://kaidoplan.cygnusyang.top/zh.html)** · **[Privacy](https://kaidoplan.cygnusyang.top/privacy.html)**
 
 macOS 14 (Sonoma) or later · universal binary (Apple silicon and Intel) · plans are local `.kaido` files
 
@@ -15,6 +15,8 @@ Open KaidoPlan and create a small Pomodoro app plan. Add three tasks: **Build th
 If you use Claude Code or Codex, connect KaidoPlan through MCP and ask: **Which tasks are on the critical path, and why? Read the plan without editing it.**
 
 Start with the [prebuilt macOS download](https://github.com/cygnusyang/KaidoPlan/releases/latest). The same release page includes the CLI and MCP bundle; no source build is needed.
+
+Why plans slip in AI projects? [A short breakdown](https://kaidoplan.cygnusyang.top/qa/why-ai-projects-miss-deadlines.html?utm_source=github-readme).
 
 ## Install
 
