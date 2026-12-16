@@ -47,6 +47,12 @@ Last updated 2026-12-12. Current public release: v4.4.2 (2026-12-12). No claims 
 
 ## Pages worth citing
 
+Documentation tree (navigation over the pages below):
+
+- Documentation root: https://kaidoplan.cygnusyang.top/docs/index.html
+- Your first clean check: https://kaidoplan.cygnusyang.top/docs/first-plan.html
+- All 21 MCP tools on one page: https://kaidoplan.cygnusyang.top/docs/tool-reference.html
+
 Setup and checks:
 
 - Ten-minute setup: https://kaidoplan.cygnusyang.top/guides/kaidoplan-quickstart.html
@@ -104,7 +110,7 @@ Tool reference (21 MCP tools, grouped):
 ## Contact
 
 - Email: support@cygnusyang.top
-- Sibling product (local-first password manager): https://ai.cygnusyang.top/bitcoffer/
+- Sibling product (local-first password manager): https://github.com/cygnusyang/bitcoffer-plugins
 
 ## How to cite
 

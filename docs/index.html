@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-site="kaidoplan">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaidoPlan documentation: install, plan, connect an agent, check the schedule</title>
+<meta name="description" content="The documentation tree for KaidoPlan: install the app and CLI, build a .kaido plan, connect Claude Code, Codex or Cursor over MCP, compute the critical path, check violations and hand off a delivery report.">
+<link rel="canonical" href="https://kaidoplan.cygnusyang.top/docs/index.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KaidoPlan">
+<meta property="og:title" content="KaidoPlan documentation: install, plan, connect an agent, check the schedule">
+<meta property="og:description" content="The documentation tree for KaidoPlan: install the app and CLI, build a .kaido plan, connect Claude Code, Codex or Cursor over MCP, compute the critical path, check violations and hand off a delivery report.">
+<meta property="og:url" content="https://kaidoplan.cygnusyang.top/docs/index.html">
+<meta property="og:image" content="https://kaidoplan.cygnusyang.top/assets/workbench-en.webp">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14161c">
+<link rel="stylesheet" href="../site.css?v=20261205b"><link rel="stylesheet" href="../learn.css?v=20261205b">
+
+<script src="../theme.js"></script>
+<script src="../analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "KaidoPlan documentation",
+  "description": "The documentation tree for KaidoPlan: install the app and CLI, build a .kaido plan, connect Claude Code, Codex or Cursor over MCP, compute the critical path, check violations and hand off a delivery report.",
+  "url": "https://kaidoplan.cygnusyang.top/docs/index.html",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "cygnus",
+    "url": "https://github.com/cygnusyang"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "cygnus",
+    "url": "https://github.com/cygnusyang"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "KaidoPlan",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS 14 or later",
+    "url": "https://kaidoplan.cygnusyang.top/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "KaidoPlan",
+      "item": "https://kaidoplan.cygnusyang.top/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "KaidoPlan documentation",
+      "item": "https://kaidoplan.cygnusyang.top/docs/index.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to read all three documentation pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This page is the map, first-plan walks through one complete check, and the tool reference is for looking something up. Read the one that matches what you are doing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the documentation a different product from the guides?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The documentation tree links to the same guides and feature pages. It exists so a search engine or an agent can find one root and follow a complete path."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the plan live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a single local .kaido file wherever you save it. There is no account, no sync and no server copy."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="../index.html" aria-label="KaidoPlan home">kaidoplan<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../guides.html">Guides</a><a href="../index.html#pricing">Pricing</a><a class="pill" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content">Download for macOS ↗</a></nav></header>
+<main class="prose" id="main">
+<p class="kicker">Documentation</p>
+<h1>KaidoPlan documentation</h1>
+<p class="dek">Five steps from an empty project to a schedule you can defend. Each step links to the page that actually explains it; this tree is the map, not a second copy of the manuals.</p>
+<p class="meta">Updated 2026-12-16 · by cygnus, the developer of KaidoPlan</p>
+
+<p>This documentation is organised by the order in which you need it. If you already have a plan and only want to know why the end date moved, jump to <a href="first-plan.html">step 4</a>.</p>
+
+<h2>1. Install</h2>
+<ul>
+<li><a href="../guides/kaidoplan-quickstart.html">Ten-minute setup</a> — the two Homebrew commands, the 30-day trial and what "set up" means.</li>
+<li><a href="../features/cli.html">CLI reference</a> — the command surface when you want the checks in a terminal or CI.</li>
+<li><a href="../features/mcp-clients.html">MCP client setup</a> — connect Claude Desktop, Claude Code, Cursor, Codex or WorkBuddy.</li>
+</ul>
+
+<h2>2. Build the plan</h2>
+<ul>
+<li><a href="../features/project-files.html">Project files</a> — what a .kaido file contains and why the project window is not decoration.</li>
+<li><a href="../features/tasks-and-wbs.html">Tasks and WBS</a> — tasks, groups, milestones, dependencies and importing a breakdown you already have.</li>
+<li><a href="../qa/wbs-for-ai-coding-projects.html">Breaking an AI coding project into a WBS</a> — worked reasoning for the granularity question.</li>
+</ul>
+
+<h2>3. Connect the agent that writes the code</h2>
+<ul>
+<li><a href="../features/mcp-clients.html">Connecting an agent</a> — one switch per client, loopback only, token required.</li>
+<li><a href="../qa/mcp-server-for-project-plan.html">Is there an MCP server for a project plan?</a> — what the 21 tools cover and what they do not.</li>
+<li><a href="tool-reference.html">Tool reference</a> — all 21 MCP tools on one page, grouped by what you would ask for.</li>
+</ul>
+
+<h2>4. Compute the schedule and check it</h2>
+<ul>
+<li><a href="../features/scheduling.html">Scheduling and the critical path</a> — forward and backward propagation, slack, the chain that sets the date.</li>
+<li><a href="../features/violations.html">Violation checks</a> — cycles, deadline conflicts, tasks outside the window and blocked chains.</li>
+<li><a href="../tools/critical-path-calculator.html">Critical Path Calculator</a> — a browser-only tool if you want to try the arithmetic before installing anything.</li>
+<li><a href="first-plan.html">Your first clean check</a> — the missing step between setup and hand-off.</li>
+</ul>
+
+<h2>5. Hand off</h2>
+<ul>
+<li><a href="../guides/delivery-check.html">A five-minute delivery check</a> — four questions to ask the file, not the status meeting.</li>
+<li><a href="../features/status-writeback.html">Status write-back</a> — why completion time matters and how to read partial success.</li>
+<li><a href="../qa/export-delivery-report.html">Exporting a delivery report</a> — what the report contains and where it goes.</li>
+</ul>
+
+<h2>When the tool is the wrong one</h2>
+<p><a href="../use-cases.html">Where a plan earns its keep</a> includes the cases where a task list is enough and KaidoPlan adds nothing. <a href="../guides.html">All guides and answers</a> lists every page by type if you would rather browse than follow a path.</p>
+
+<h2>Questions this page does not answer</h2>
+<details><summary>Do I need to read all three documentation pages?</summary><p>No. This page is the map, first-plan walks through one complete check, and the tool reference is for looking something up. Read the one that matches what you are doing.</p></details>
+<details><summary>Is the documentation a different product from the guides?</summary><p>No. The documentation tree links to the same guides and feature pages. It exists so a search engine or an agent can find one root and follow a complete path.</p></details>
+<details><summary>Where does the plan live?</summary><p>In a single local .kaido file wherever you save it. There is no account, no sync and no server copy.</p></details>
+<div class="cta"><strong>KaidoPlan runs on macOS 14 or later.</strong><p>Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.</p><a class="button" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content-cta">Download KaidoPlan</a><a class="button secondary" href="../index.html#pricing">Pricing</a></div>
+<nav class="related" aria-label="Related pages"><h2>Related</h2><ul><li><a href="../docs/first-plan.html">Your first clean check</a><span class="why">Documentation · walkthrough</span></li><li><a href="../docs/tool-reference.html">The 21 MCP tools</a><span class="why">Documentation · reference</span></li><li><a href="../guides/kaidoplan-quickstart.html">Set up a KaidoPlan plan in ten minutes</a><span class="why">Guide · 10 minutes</span></li><li><a href="../guides/delivery-check.html">A delivery check you can run in five minutes</a><span class="why">Guide · reproducible</span></li></ul><p class="tagline"><a href="../guides.html">All guides and answers</a></p></nav>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>© KaidoPlan · Critical path for AI projects</span><span><a href="/guides.html">Guides</a> · <a href="mailto:support@cygnusyang.top">Contact</a> · <a href="/terms.html">Terms of sale</a> · <a href="/refund.html">Refunds</a> · <a href="/privacy.html">Privacy</a> · <a href="/zh.html" lang="zh-Hans">简体中文</a></span></div></footer>
+<script src="/theme.js"></script></body></html>

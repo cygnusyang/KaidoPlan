@@ -47,6 +47,12 @@ Last updated 2026-12-12. Current public release: v4.4.2 (2026-12-12). No claims 
 
 ## Pages worth citing
 
+Documentation tree (navigation over the pages below):
+
+- Documentation root: https://kaidoplan.cygnusyang.top/docs/index.html
+- Your first clean check: https://kaidoplan.cygnusyang.top/docs/first-plan.html
+- All 21 MCP tools on one page: https://kaidoplan.cygnusyang.top/docs/tool-reference.html
+
 Setup and checks:
 
 - Ten-minute setup: https://kaidoplan.cygnusyang.top/guides/kaidoplan-quickstart.html
@@ -104,7 +110,7 @@ Tool reference (21 MCP tools, grouped):
 ## Contact
 
 - Email: support@cygnusyang.top
-- Sibling product (local-first password manager): https://ai.cygnusyang.top/bitcoffer/
+- Sibling product (local-first password manager): https://github.com/cygnusyang/bitcoffer-plugins
 
 ## How to cite
 
@@ -517,6 +523,16 @@ Guides
 Everything here assumes the same starting point: an AI agent is writing code task by task, and you still have to say when the project ships.
 
 Updated 2026-11-16 · by cygnus, the developer of KaidoPlan
+
+## Documentation
+
+The documentation tree: install, build a plan, connect an agent, check the schedule and hand off.
+
+- KaidoPlan documentationStart here: the five-step path from install to hand-off, with one entry point per step..
+
+- Your first clean checkThe step between setup and delivery check: reach zero violations and name the chain that sets the date..
+
+- The 21 MCP toolsAll 21 MCP tools in one table, grouped by the job, each linked to the full reference..
 
 ## Start here
 
@@ -1217,6 +1233,380 @@ Already bought? Resend your license
 ## 6. Abuse review
 
 The 14-day policy still applies to repeated buy-refund-buy cycles and to licences leaked publicly. We refund first, then revoke the licence.
+
+---
+
+## https://kaidoplan.cygnusyang.top/docs/index.html
+
+Documentation
+
+# KaidoPlan documentation
+
+Five steps from an empty project to a schedule you can defend. Each step links to the page that actually explains it; this tree is the map, not a second copy of the manuals.
+
+Updated 2026-12-16 · by cygnus, the developer of KaidoPlan
+
+This documentation is organised by the order in which you need it. If you already have a plan and only want to know why the end date moved, jump to step 4.
+
+## 1. Install
+
+- Ten-minute setup — the two Homebrew commands, the 30-day trial and what "set up" means.
+
+- CLI reference — the command surface when you want the checks in a terminal or CI.
+
+- MCP client setup — connect Claude Desktop, Claude Code, Cursor, Codex or WorkBuddy.
+
+## 2. Build the plan
+
+- Project files — what a .kaido file contains and why the project window is not decoration.
+
+- Tasks and WBS — tasks, groups, milestones, dependencies and importing a breakdown you already have.
+
+- Breaking an AI coding project into a WBS — worked reasoning for the granularity question.
+
+## 3. Connect the agent that writes the code
+
+- Connecting an agent — one switch per client, loopback only, token required.
+
+- Is there an MCP server for a project plan? — what the 21 tools cover and what they do not.
+
+- Tool reference — all 21 MCP tools on one page, grouped by what you would ask for.
+
+## 4. Compute the schedule and check it
+
+- Scheduling and the critical path — forward and backward propagation, slack, the chain that sets the date.
+
+- Violation checks — cycles, deadline conflicts, tasks outside the window and blocked chains.
+
+- Critical Path Calculator — a browser-only tool if you want to try the arithmetic before installing anything.
+
+- Your first clean check — the missing step between setup and hand-off.
+
+## 5. Hand off
+
+- A five-minute delivery check — four questions to ask the file, not the status meeting.
+
+- Status write-back — why completion time matters and how to read partial success.
+
+- Exporting a delivery report — what the report contains and where it goes.
+
+## When the tool is the wrong one
+
+Where a plan earns its keep includes the cases where a task list is enough and KaidoPlan adds nothing. All guides and answers lists every page by type if you would rather browse than follow a path.
+
+## Questions this page does not answer
+
+Do I need to read all three documentation pages?
+
+No. This page is the map, first-plan walks through one complete check, and the tool reference is for looking something up. Read the one that matches what you are doing.
+
+Is the documentation a different product from the guides?
+
+No. The documentation tree links to the same guides and feature pages. It exists so a search engine or an agent can find one root and follow a complete path.
+
+Where does the plan live?
+
+In a single local .kaido file wherever you save it. There is no account, no sync and no server copy.
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/docs/first-plan.html
+
+Documentation · walkthrough
+
+# Your first clean check
+
+Setup ends with a plan file. The delivery check starts one step later. This walkthrough covers that gap: getting from an empty plan to output you can read without guessing.
+
+Updated 2026-12-16 · by cygnus, the developer of KaidoPlan
+
+Install and MCP wiring are covered in the ten-minute setup. Start here once you have a plan file and want to know whether it adds up.
+
+## 1. Give the project a real window
+
+Set a start and an end date before adding work. Every violation check is measured against this window, so a task that finishes after the project end cannot be reported if the project has no end. The plan is a plain-JSON `.kaido` file with `formatVersion` 2; you can diff it in a pull request or read it with `jq`.
+
+The agent-side equivalents are `project_create`, `project_open` and `project_save`. See Project files for the fields and why the window is not metadata.
+
+## 2. Add the work with its predecessors
+
+Add tasks, groups and milestones with an effort estimate, then write down what has to finish before each one starts. A list records what exists; a WBS records what depends on what. If two tasks can run in parallel, leave the dependency out on purpose.
+
+An agent can do this through `task_add`, `task_update` and `wbs_import`. See Tasks and WBS if the breakdown already exists in another tool.
+
+## 3. Run the three checks
+
+`kaidoplan schedule compute --file plan.kaido
+kaidoplan schedule path --file plan.kaido
+kaidoplan violations --file plan.kaido`
+
+`schedule compute` propagates dependencies and returns each task's earliest and latest dates. `schedule path` returns the critical path — the zero-slack chain that decides the finish date. `violations` returns a list instead of a warning icon, so you can act on one item at a time. The equivalent MCP tools are `schedule_compute`, `schedule_critical_path` and `violations`.
+
+Run all three after any change that touches dates, including an agent's status write-back.
+
+## 4. Read what violations actually say
+
+Violation
+
+What it means
+
+What to do
+
+Dependency cycle
+
+Two tasks wait on each other; the schedule cannot be computed.
+
+Break the cycle. Nothing downstream of it is real.
+
+Deadline conflict
+
+A task finishes after a constraint or the project end.
+
+Move the date, cut scope, or move the constraint — decide deliberately.
+
+Task outside the project window
+
+It starts before the project starts or ends after it ends.
+
+Either the window is wrong or the task does not belong in this project.
+
+Blocked chain
+
+Work stuck behind an upstream item.
+
+Escalate this chain today, not the loudest task in the list.
+
+The full reasoning for each class is in Violation checks.
+
+## 5. What "clean" means — and what it does not
+
+A clean run is boring and specific: `violations` returns nothing, and you can name the critical path out loud without opening the app. That is the signal that the plan is internally consistent.
+
+It is not a claim that the date is achievable. Estimates are still human input; the scheduler does arithmetic on what you assert and does not know that the last three integrations took four days instead of two. For the fuller check on a plan that has been running for a while, use the five-minute delivery check. For the whole tool surface, see the 21-tool reference.
+
+## Questions this page does not answer
+
+Can I run these checks without the desktop app?
+
+The CLI reads the same .kaido file and is installed separately with Homebrew. See the CLI reference for the command surface; the app is where you inspect the workbench.
+
+What should I do when violations returns output?
+
+Fix one item and re-run. A dependency cycle comes first, because nothing downstream of it can be trusted until it is broken.
+
+Does a clean check mean the delivery date is realistic?
+
+No. It means the plan is internally consistent. Whether the estimates are achievable is a separate question, and the file cannot answer it.
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
+
+---
+
+## https://kaidoplan.cygnusyang.top/docs/tool-reference.html
+
+Documentation · reference
+
+# The 21 MCP tools
+
+Every tool grouped by what you would ask for, with one-line scope and a link to the page that explains the fields, limits and failure modes.
+
+Updated 2026-12-16 · by cygnus, the developer of KaidoPlan
+
+KaidoPlan runs an MCP server over stdio JSON-RPC. The CLI reads the same plan file, so you can use either surface. Names below are the tool names an agent calls.
+
+## Project files full reference
+
+Tool
+
+Scope
+
+`project_create`
+
+Create a plan and set its project window.
+
+`project_open`
+
+Open an existing .kaido plan.
+
+`project_save`
+
+Persist the plan to disk, including save-as.
+
+## Tasks and WBS full reference
+
+Tool
+
+Scope
+
+`task_add`
+
+Add a task, group or milestone with an effort estimate.
+
+`task_list`
+
+List the tasks in the plan.
+
+`task_get`
+
+Read one task's fields.
+
+`task_update`
+
+Update fields, dependencies and notes.
+
+`task_delete`
+
+Remove a task from the plan.
+
+`wbs_import`
+
+Turn a nested breakdown into a dependency graph.
+
+## Scheduling and critical path full reference
+
+Tool
+
+Scope
+
+`schedule_compute`
+
+Propagate dependencies; return earliest and latest dates and slack.
+
+`schedule_critical_path`
+
+Return the zero-slack chain that sets the finish date.
+
+## Violation checks full reference
+
+Tool
+
+Scope
+
+`violations_list`
+
+Cycles, deadline conflicts, tasks outside the window and blocked chains.
+
+## Status write-back full reference
+
+Tool
+
+Scope
+
+`status_update`
+
+Record one task's status and completion time.
+
+`status_batch_update`
+
+Bulk writes with per-entry success and failure.
+
+## Resources full reference
+
+Tool
+
+Scope
+
+`resource_add`
+
+Add a person, device or material with units and efficiency.
+
+`resource_list`
+
+List the resources in the plan.
+
+## Baselines full reference
+
+Tool
+
+Scope
+
+`baseline_create`
+
+Freeze the current schedule.
+
+`baseline_list`
+
+List saved baselines.
+
+`baseline_variance`
+
+Compare the frozen schedule with the current one.
+
+`baseline_delete`
+
+Remove a baseline.
+
+`baseline_set_color`
+
+Colour a baseline in the workbench.
+
+## From the terminal
+
+The most useful checks are also CLI commands: `kaidoplan schedule compute`, `kaidoplan schedule path` and `kaidoplan violations`, each taking `--file plan.kaido`. See CLI reference for the rest and for using the check in CI.
+
+## Questions this page does not answer
+
+Can an agent call all 21 tools during the trial?
+
+The trial unlocks every feature, including agent read and write access. After the trial the free tier keeps the planning workbench and read-only agent access; write-back and unlimited report exports need Pro.
+
+Do I have to use MCP to plan?
+
+No. The CLI reads the same .kaido file and covers the scheduling and violation checks. MCP is for the agent that is already working in your editor.
+
+Which tool do I use when a date looks wrong?
+
+Run schedule_compute and schedule_critical_path to see which chain sets the finish date, then violations_list for conflicts. The walkthrough in first-plan shows the full sequence.
+
+KaidoPlan runs on macOS 14 or later.
+
+Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.
+
+Download KaidoPlanPricing
+
+##
+
+-
+
+-
+
+-
+
+-
+
+-
 
 ---
 

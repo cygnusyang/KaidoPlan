@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-site="kaidoplan">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All 21 KaidoPlan MCP tools on one page</title>
+<meta name="description" content="A single-page reference for the 21 KaidoPlan MCP tools: project files, tasks and WBS, scheduling, violation checks, status write-back, resources and baselines, each linked to the full explanation.">
+<link rel="canonical" href="https://kaidoplan.cygnusyang.top/docs/tool-reference.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KaidoPlan">
+<meta property="og:title" content="All 21 KaidoPlan MCP tools on one page">
+<meta property="og:description" content="A single-page reference for the 21 KaidoPlan MCP tools: project files, tasks and WBS, scheduling, violation checks, status write-back, resources and baselines, each linked to the full explanation.">
+<meta property="og:url" content="https://kaidoplan.cygnusyang.top/docs/tool-reference.html">
+<meta property="og:image" content="https://kaidoplan.cygnusyang.top/assets/workbench-en.webp">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14161c">
+<link rel="stylesheet" href="../site.css?v=20261205b"><link rel="stylesheet" href="../learn.css?v=20261205b">
+
+<script src="../theme.js"></script>
+<script src="../analytics.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The 21 MCP tools",
+  "description": "A single-page reference for the 21 KaidoPlan MCP tools: project files, tasks and WBS, scheduling, violation checks, status write-back, resources and baselines, each linked to the full explanation.",
+  "url": "https://kaidoplan.cygnusyang.top/docs/tool-reference.html",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "cygnus",
+    "url": "https://github.com/cygnusyang"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "cygnus",
+    "url": "https://github.com/cygnusyang"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "KaidoPlan",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS 14 or later",
+    "url": "https://kaidoplan.cygnusyang.top/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "KaidoPlan",
+      "item": "https://kaidoplan.cygnusyang.top/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "The 21 MCP tools",
+      "item": "https://kaidoplan.cygnusyang.top/docs/tool-reference.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can an agent call all 21 tools during the trial?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The trial unlocks every feature, including agent read and write access. After the trial the free tier keeps the planning workbench and read-only agent access; write-back and unlimited report exports need Pro."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to use MCP to plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The CLI reads the same .kaido file and covers the scheduling and violation checks. MCP is for the agent that is already working in your editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which tool do I use when a date looks wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run schedule_compute and schedule_critical_path to see which chain sets the finish date, then violations_list for conflicts. The walkthrough in first-plan shows the full sequence."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="wrap nav"><a class="brand" href="../index.html" aria-label="KaidoPlan home">kaidoplan<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../guides.html">Guides</a><a href="../index.html#pricing">Pricing</a><a class="pill" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content">Download for macOS ↗</a></nav></header>
+<main class="prose" id="main">
+<p class="kicker">Documentation · reference</p>
+<h1>The 21 MCP tools</h1>
+<p class="dek">Every tool grouped by what you would ask for, with one-line scope and a link to the page that explains the fields, limits and failure modes.</p>
+<p class="meta">Updated 2026-12-16 · by cygnus, the developer of KaidoPlan</p>
+
+<p>KaidoPlan runs an MCP server over stdio JSON-RPC. The CLI reads the same plan file, so you can use either surface. Names below are the tool names an agent calls.</p>
+
+<h2>Project files <a href="../features/project-files.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>project_create</code></td><td>Create a plan and set its project window.</td></tr>
+<tr><td><code>project_open</code></td><td>Open an existing .kaido plan.</td></tr>
+<tr><td><code>project_save</code></td><td>Persist the plan to disk, including save-as.</td></tr>
+</tbody>
+</table>
+
+<h2>Tasks and WBS <a href="../features/tasks-and-wbs.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>task_add</code></td><td>Add a task, group or milestone with an effort estimate.</td></tr>
+<tr><td><code>task_list</code></td><td>List the tasks in the plan.</td></tr>
+<tr><td><code>task_get</code></td><td>Read one task's fields.</td></tr>
+<tr><td><code>task_update</code></td><td>Update fields, dependencies and notes.</td></tr>
+<tr><td><code>task_delete</code></td><td>Remove a task from the plan.</td></tr>
+<tr><td><code>wbs_import</code></td><td>Turn a nested breakdown into a dependency graph.</td></tr>
+</tbody>
+</table>
+
+<h2>Scheduling and critical path <a href="../features/scheduling.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>schedule_compute</code></td><td>Propagate dependencies; return earliest and latest dates and slack.</td></tr>
+<tr><td><code>schedule_critical_path</code></td><td>Return the zero-slack chain that sets the finish date.</td></tr>
+</tbody>
+</table>
+
+<h2>Violation checks <a href="../features/violations.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>violations_list</code></td><td>Cycles, deadline conflicts, tasks outside the window and blocked chains.</td></tr>
+</tbody>
+</table>
+
+<h2>Status write-back <a href="../features/status-writeback.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>status_update</code></td><td>Record one task's status and completion time.</td></tr>
+<tr><td><code>status_batch_update</code></td><td>Bulk writes with per-entry success and failure.</td></tr>
+</tbody>
+</table>
+
+<h2>Resources <a href="../features/resources.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>resource_add</code></td><td>Add a person, device or material with units and efficiency.</td></tr>
+<tr><td><code>resource_list</code></td><td>List the resources in the plan.</td></tr>
+</tbody>
+</table>
+
+<h2>Baselines <a href="../features/baselines.html">full reference</a></h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>baseline_create</code></td><td>Freeze the current schedule.</td></tr>
+<tr><td><code>baseline_list</code></td><td>List saved baselines.</td></tr>
+<tr><td><code>baseline_variance</code></td><td>Compare the frozen schedule with the current one.</td></tr>
+<tr><td><code>baseline_delete</code></td><td>Remove a baseline.</td></tr>
+<tr><td><code>baseline_set_color</code></td><td>Colour a baseline in the workbench.</td></tr>
+</tbody>
+</table>
+
+<h2>From the terminal</h2>
+<p>The most useful checks are also CLI commands: <code>kaidoplan schedule compute</code>, <code>kaidoplan schedule path</code> and <code>kaidoplan violations</code>, each taking <code>--file plan.kaido</code>. See <a href="../features/cli.html">CLI reference</a> for the rest and for using the check in CI.</p>
+
+<h2>Questions this page does not answer</h2>
+<details><summary>Can an agent call all 21 tools during the trial?</summary><p>The trial unlocks every feature, including agent read and write access. After the trial the free tier keeps the planning workbench and read-only agent access; write-back and unlimited report exports need Pro.</p></details>
+<details><summary>Do I have to use MCP to plan?</summary><p>No. The CLI reads the same .kaido file and covers the scheduling and violation checks. MCP is for the agent that is already working in your editor.</p></details>
+<details><summary>Which tool do I use when a date looks wrong?</summary><p>Run schedule_compute and schedule_critical_path to see which chain sets the finish date, then violations_list for conflicts. The walkthrough in first-plan shows the full sequence.</p></details>
+<div class="cta"><strong>KaidoPlan runs on macOS 14 or later.</strong><p>Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.</p><a class="button" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content-cta">Download KaidoPlan</a><a class="button secondary" href="../index.html#pricing">Pricing</a></div>
+<nav class="related" aria-label="Related pages"><h2>Related</h2><ul><li><a href="../docs/index.html">KaidoPlan documentation</a><span class="why">Documentation</span></li><li><a href="../docs/first-plan.html">Your first clean check</a><span class="why">Documentation · walkthrough</span></li><li><a href="../features/cli.html">The command line</a><span class="why">Features · CLI</span></li><li><a href="../features/mcp-clients.html">Connecting an agent</a><span class="why">Features · Integration</span></li><li><a href="../qa/mcp-server-for-project-plan.html">Is there an MCP server for a project plan?</a><span class="why">Answer</span></li></ul><p class="tagline"><a href="../guides.html">All guides and answers</a></p></nav>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><span>© KaidoPlan · Critical path for AI projects</span><span><a href="/guides.html">Guides</a> · <a href="mailto:support@cygnusyang.top">Contact</a> · <a href="/terms.html">Terms of sale</a> · <a href="/refund.html">Refunds</a> · <a href="/privacy.html">Privacy</a> · <a href="/zh.html" lang="zh-Hans">简体中文</a></span></div></footer>
+<script src="/theme.js"></script></body></html>
