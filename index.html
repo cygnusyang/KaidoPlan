@@ -372,6 +372,10 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 .license-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
 #pricing .license-head h3 { font-size: 21px; margin: 0; }
 #pricing .license-head .price { margin: 0; font: 500 21px/1.3 var(--font-display); letter-spacing: -.01em; }
+/* sections take the height their content needs; only the hero keeps the screen rule. The one-screen-per-section
+   system left a band of dead ground at the foot of any short section — the gap before the next heading. */
+main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; }
+main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
