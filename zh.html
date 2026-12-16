@@ -353,6 +353,14 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
   #install .install-body { display: grid; gap: var(--s-5); min-width: 0; }
   #install .install-body .mock { max-width: 100%; width: 100%; }
 }
+/* Apple-style close: centered CTA, natural height — no forced 100vh band, no oversized wordmark. */
+.footer.closing:has(> .wrap > .apple-close) { height: auto; min-height: 0; }
+.footer.closing:has(> .wrap > .apple-close) > .wrap { display: block; height: auto; }
+.closing__cta.apple-close { display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--s-5); padding: 96px 0 80px; min-height: 0; }
+.closing__cta.apple-close h2 { max-width: 26ch; margin: 0; }
+.closing__cta.apple-close .t-lead { max-width: 44ch; margin: 0; }
+.closing__cta.apple-close .btn-row { justify-content: center; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
@@ -537,10 +545,10 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 
 <footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split"><div><h2 id="close-h">下载 KaidoPlan for macOS。</h2><p class="t-lead">一份本地计划，一条算出来的关键路径，30 天全功能试用。</p></div>
-      <a class="btn btn--primary" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="close">下载 macOS 应用</a></div>
-      <figure class="close__media" style="--pos: 50% 42%"><img class="ui-shot" src="assets/workbench-en.webp" alt="KaidoPlan 工作台：任务大纲、排期与甘特图" width="2880" height="1618" loading="lazy"></figure>
+    <div class="closing__cta apple-close">
+      <h2 id="close-h">下载 KaidoPlan for macOS。</h2>
+      <p class="t-lead">一份本地计划，一条算出来的关键路径，30 天全功能试用。</p>
+      <div class="btn-row"><a class="btn btn--primary" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="close">下载 macOS 应用</a><a class="btn btn--secondary" href="#pricing">查看定价</a></div>
     </div>
     <div class="closing__links">
       <div class="grid">
