@@ -361,6 +361,10 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 .closing__cta.apple-close h2 { max-width: 26ch; margin: 0; }
 .closing__cta.apple-close .t-lead { max-width: 44ch; margin: 0; }
 .closing__cta.apple-close .btn-row { justify-content: center; }
+/* pricing head: the plan name and its price share one row at equal weight, like an App Store row */
+.license-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+#pricing .license-head h3 { font-size: 21px; margin: 0; }
+#pricing .license-head .price { margin: 0; font: 500 21px/1.3 var(--font-display); letter-spacing: -.01em; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/taste/backgrounds/backgrounds.js"></script>
@@ -473,9 +477,7 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
       <div class="group">
         <div class="section-head"><h2 id="pricing-h">免费试用 KaidoPlan 一个月。</h2><p>试用期间开放全部功能。试用结束后，订阅 KaidoPlan Pro 即可继续使用全功能。</p></div>
         <div class="grid"><div class="span-12 license">
-          <svg class="card-icon" viewBox="0 0 28 28" role="img" aria-label="KaidoPlan Pro 授权"><path d="M14 3l9 4v7c0 5-4 9-9 11-5-2-9-6-9-11V7l9-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 14l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3>KaidoPlan Pro</h3>
-          <p class="price">$9.99 / 年</p>
+          <div class="license-head"><h3>KaidoPlan Pro</h3><p class="price">$9.99 / 年</p></div>
           <p>包含完整的项目计划工作台：WBS、依赖关系、甘特图和关键路径，以及通过 MCP / CLI 回写计划和不限次数导出交付报告。</p>
           <p class="t-small">网站订阅按年自动续费。</p>
           <p class="t-small"><a class="link" href="refund-zh.html#manage-subscription">管理或取消网站订阅</a></p>
@@ -565,7 +567,7 @@ main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-hei
 
 <script type="module" src="assets/taste/system.js"></script>
 <script type="module" src="assets/taste/motion/motion.js"></script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
 (function () {
   var tries = 0;
