@@ -8,7 +8,6 @@ Claude Code and Codex do the work; KaidoPlan keeps the WBS, dependencies, schedu
 
 ```bash
 brew install --cask cygnusyang/kaidoplan/kaidoplan
-brew install cygnusyang/kaidoplan/kaidoplan-cli
 ```
 
 **[Download for macOS](https://github.com/cygnusyang/KaidoPlan/releases/latest)** · **[Documentation](https://kaidoplan.cygnusyang.top/docs/index.html)** · **[Website](https://kaidoplan.cygnusyang.top/?utm_source=github-readme)** · **[中文](https://kaidoplan.cygnusyang.top/zh.html)** · **[Discussions](https://github.com/cygnusyang/KaidoPlan/discussions)** · **[Privacy](https://kaidoplan.cygnusyang.top/privacy.html)**
@@ -21,7 +20,7 @@ Open KaidoPlan and create a small Pomodoro app plan. Add three tasks: **Build th
 
 If you use Claude Code or Codex, connect KaidoPlan through MCP and ask: **Which tasks are on the critical path, and why? Read the plan without editing it.**
 
-Start with the [prebuilt macOS download](https://github.com/cygnusyang/KaidoPlan/releases/latest). The same release page includes the CLI and MCP bundle; no source build is needed.
+Start with the [prebuilt macOS download](https://github.com/cygnusyang/KaidoPlan/releases/latest). The app already includes the CLI and MCP server; no source build is needed.
 
 Why plans slip in AI projects? [A short breakdown](https://kaidoplan.cygnusyang.top/qa/why-ai-projects-miss-deadlines.html?utm_source=github-readme).
 
@@ -29,7 +28,7 @@ No Homebrew? Download `KaidoPlan-vX.Y.Z.dmg` from the [latest release](https://g
 
 ## CLI and MCP server
 
-`kaidoplan` (CLI) and `kaidoplan-mcp` (MCP server) let AI agents read plans; KaidoPlan Pro unlocks write-back through the same tools. Install with the second command above.
+`kaidoplan` (CLI) and `kaidoplan-mcp` (MCP server) ship inside `KaidoPlan.app` and the one install command above links both onto your `PATH`. They let AI agents read plans; KaidoPlan Pro unlocks write-back through the same tools. Updating the app updates all three together.
 
 ## Pricing
 
