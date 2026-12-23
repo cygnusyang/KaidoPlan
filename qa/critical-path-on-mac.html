@@ -93,7 +93,7 @@
       "name": "Can an AI agent read the critical path on a Mac?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, read-only and without a licence. The CLI and the MCP server expose 21 tools over stdio JSON-RPC, and reading plans is free. Writing task status, actual dates or new tasks back into the plan needs a Pro licence."
+        "text": "Yes, read-only and without a licence. The CLI and the MCP server expose 47 tools over stdio JSON-RPC, and reading plans is free. Writing task status, actual dates or new tasks back into the plan needs a Pro licence."
       }
     }
   ]
@@ -163,7 +163,7 @@ kaidoplan violations --file plan.kaido</code></pre>
 <h2>Questions this page does not answer</h2>
 <details><summary>Can I calculate a critical path in a spreadsheet on a Mac?</summary><p>Yes, for a small plan and with care. You do a forward pass for earliest start and finish, a backward pass for latest start and finish, then subtract. It breaks down once a task has more than one successor, or when a calendar or a fixed deadline enters the model, because a spreadsheet recalculates rows in an order you did not choose.</p></details>
 <details><summary>Does the calculation need a cloud account on macOS?</summary><p>Not with KaidoPlan. The plan is one local .kaido JSON file and the schedule is computed in the app on the machine. There is no account and nothing is uploaded, so the file can live in a git repository or iCloud Drive without sending the plan to a third party.</p></details>
-<details><summary>Can an AI agent read the critical path on a Mac?</summary><p>Yes, read-only and without a licence. The CLI and the MCP server expose 21 tools over stdio JSON-RPC, and reading plans is free. Writing task status, actual dates or new tasks back into the plan needs a Pro licence.</p></details>
+<details><summary>Can an AI agent read the critical path on a Mac?</summary><p>Yes, read-only and without a licence. The CLI and the MCP server expose 47 tools over stdio JSON-RPC, and reading plans is free. Writing task status, actual dates or new tasks back into the plan needs a Pro licence.</p></details>
 <div class="cta"><strong>KaidoPlan runs on macOS 14 or later.</strong><p>Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.</p><a class="button" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content-cta">Download KaidoPlan</a><a class="button secondary" href="../index.html#pricing">Pricing</a></div>
 <nav class="related" aria-label="Related pages"><h2>Related</h2><ul><li><a href="../qa/critical-path-for-ai-projects.html">What is a critical path, and why does an AI project need one?</a><span class="why">Answer</span></li><li><a href="../features/scheduling.html">Scheduling and the critical path</a><span class="why">Features · 2 tools</span></li><li><a href="../guides/delivery-check.html">A delivery check you can run in five minutes</a><span class="why">Guide · reproducible</span></li></ul><p class="tagline"><a href="../guides.html">All guides and answers</a></p></nav>
 </main>

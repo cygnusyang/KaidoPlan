@@ -28,7 +28,7 @@
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "项目计划与排期",
   "operatingSystem": "macOS 14 或更高版本",
-  "softwareVersion": "4.4.2",
+  "softwareVersion": "4.5.1",
   "inLanguage": "zh-Hans",
   "description": "面向 AI 开发团队的项目计划工具。把 AI 辅助项目的 WBS、依赖和日期放在一个本地 .kaido 文件里，算出关键路径，并在日期冲突拖垮交付日之前把它们标出来。",
   "featureList": [
@@ -530,17 +530,17 @@ main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container
 
   <section class="section" id="install" aria-labelledby="install-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="install-h">从最新版本开始使用。</h2><p>应用一条命令，CLI 与 MCP 服务一条命令。<a class="link" href="https://github.com/cygnusyang/KaidoPlan/releases/latest">更多下载选项</a>。</p></div>
-      <div class="install-body"><svg class="mock" viewBox="0 0 640 260" role="img" aria-label="终端示例：两条 Homebrew 安装命令及输出">
+      <div class="section-head"><h2 id="install-h">从最新版本开始使用。</h2><p>一条命令装好应用，并把包内的 CLI 与 MCP 工具链到 PATH。<a class="link" href="https://github.com/cygnusyang/KaidoPlan/releases/latest">更多下载选项</a>。</p></div>
+      <div class="install-body"><svg class="mock" viewBox="0 0 640 260" role="img" aria-label="终端示例：一条 Homebrew cask 安装命令及输出">
         <rect x="1" y="1" width="638" height="258" rx="12" fill="#1b222e" stroke="#11151d" stroke-width="2"/>
         <circle cx="26" cy="24" r="5" fill="#c23b4b"/><circle cx="46" cy="24" r="5" fill="#e0b341"/><circle cx="66" cy="24" r="5" fill="#3da99a"/>
-        <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install --cask cygnusyang/kaidoplan/kaidoplan</text>
+        <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install --cask cygnusyang/kaido/kaidoplan</text>
         <text x="28" y="106" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Downloading KaidoPlan.dmg</text>
-        <text x="28" y="148" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install cygnusyang/kaidoplan/kaidoplan-cli</text>
-        <text x="28" y="178" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installed kaidoplan-cli</text>
+        <text x="28" y="136" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installing KaidoPlan.app</text>
+        <text x="28" y="166" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Linking kaidoplan and kaidoplan-mcp</text>
         <text x="28" y="222" font-family="JetBrains Mono, monospace" font-size="14" fill="#aeb6c6">终端示例 · 下方命令可复制</text>
       </svg><div class="install-cmds">
-        <code>brew install --cask cygnusyang/kaidoplan/kaidoplan<br>brew install cygnusyang/kaidoplan/kaidoplan-cli</code>
+        <code>brew install --cask cygnusyang/kaido/kaidoplan</code>
         <p class="t-small">也可以在 <a class="link" href="https://www.skillhub.cn/skills/kaidoplan-delivery-check">SkillHub</a> 安装现成技能来跑同样的交付检查：</p>
         <code>skillhub install kaidoplan-delivery-check</code>
       </div>

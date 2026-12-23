@@ -33,7 +33,7 @@
   "applicationCategory": "BusinessApplication",
   "applicationSubCategory": "Project planning and scheduling",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "4.4.2",
+  "softwareVersion": "4.5.1",
   "description": "A project planner for AI coding teams. It keeps the WBS, dependencies and dates of an AI-assisted project in one local .kaido plan file, computes the critical path, and flags scheduling violations before they cost a delivery date.",
   "featureList": [
     "Local plain-JSON .kaido plan file (formatVersion 2)",
@@ -538,17 +538,17 @@ main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container
 
   <section class="section" id="install" aria-labelledby="install-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="install-h">Start with the latest KaidoPlan release.</h2><p>One command for the app, one for the CLI and MCP server. <a class="link" href="https://github.com/cygnusyang/KaidoPlan/releases/latest">More download options</a>.</p></div>
-      <div class="install-body"><svg class="mock" viewBox="0 0 640 260" role="img" aria-label="Terminal example showing two Homebrew install commands and their output">
+      <div class="section-head"><h2 id="install-h">Start with the latest KaidoPlan release.</h2><p>One command installs the app and links its CLI and MCP tools into your PATH. <a class="link" href="https://github.com/cygnusyang/KaidoPlan/releases/latest">More download options</a>.</p></div>
+      <div class="install-body"><svg class="mock" viewBox="0 0 640 260" role="img" aria-label="Terminal example showing one Homebrew cask install command and its output">
         <rect x="1" y="1" width="638" height="258" rx="12" fill="#1b222e" stroke="#11151d" stroke-width="2"/>
         <circle cx="26" cy="24" r="5" fill="#c23b4b"/><circle cx="46" cy="24" r="5" fill="#e0b341"/><circle cx="66" cy="24" r="5" fill="#3da99a"/>
-        <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install --cask cygnusyang/kaidoplan/kaidoplan</text>
+        <text x="28" y="76" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install --cask cygnusyang/kaido/kaidoplan</text>
         <text x="28" y="106" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Downloading KaidoPlan.dmg</text>
-        <text x="28" y="148" font-family="JetBrains Mono, monospace" font-size="16" fill="#aeb6c6">$ brew install cygnusyang/kaidoplan/kaidoplan-cli</text>
-        <text x="28" y="178" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installed kaidoplan-cli</text>
+        <text x="28" y="136" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Installing KaidoPlan.app</text>
+        <text x="28" y="166" font-family="JetBrains Mono, monospace" font-size="15" fill="#6d8ff5">==&gt; Linking kaidoplan and kaidoplan-mcp</text>
         <text x="28" y="222" font-family="JetBrains Mono, monospace" font-size="14" fill="#aeb6c6">Terminal example · commands below are copyable</text>
       </svg><div class="install-cmds">
-        <code>brew install --cask cygnusyang/kaidoplan/kaidoplan<br>brew install cygnusyang/kaidoplan/kaidoplan-cli</code>
+        <code>brew install --cask cygnusyang/kaido/kaidoplan</code>
         <p class="t-small">You can also install a ready-made skill from <a class="link" href="https://www.skillhub.cn/skills/kaidoplan-delivery-check">SkillHub</a> and run the same delivery checks:</p>
         <code>skillhub install kaidoplan-delivery-check</code>
       </div>

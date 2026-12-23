@@ -2,7 +2,7 @@
 
 > KaidoPlan is a desktop app that keeps the WBS, dependencies and dates of an AI-assisted project in one local `.kaido` plan file, computes the critical path, and flags scheduling violations before they cost a delivery date. This file records only facts that can be checked in the app, its public repository and the pages linked below. Independent software by cygnus, not a company.
 
-Last updated 2026-12-12. Current public release: v4.4.2 (2026-12-12). No claims are made for features that have not shipped.
+Last updated 2026-12-24. Current public release: v4.5.1 (2026-12-24). No claims are made for features that have not shipped.
 
 ## What it is
 
@@ -16,7 +16,7 @@ Last updated 2026-12-12. Current public release: v4.4.2 (2026-12-12). No claims 
 - **Forward and backward scheduling** over dependencies and constraints produces the **critical path**, per-task slack, and the resulting finish date.
 - **Violations** are surfaced rather than hidden: date conflicts, dependency cycles, and tasks scheduled outside the project window.
 - **WBS import**: a task breakdown can be imported and turned into a dependency graph instead of being retyped.
-- **Agent interface**: a built-in MCP server (stdio JSON-RPC, **21 tools**) and a CLI cover tasks, dependencies, resources, baselines, scheduling, violation checks and WBS import.
+- **Agent interface**: a built-in MCP server (stdio JSON-RPC, **47 tools**) and a CLI cover tasks, dependencies, resources, baselines, scheduling, violation checks and WBS import.
 
 ## Pricing (direct download)
 
@@ -29,8 +29,7 @@ Last updated 2026-12-12. Current public release: v4.4.2 (2026-12-12). No claims 
 
 ## Install
 
-- App: `brew install --cask cygnusyang/kaidoplan/kaidoplan`
-- CLI + MCP: `brew install cygnusyang/kaidoplan/kaidoplan-cli`
+- App + CLI + MCP: `brew install --cask cygnusyang/kaido/kaidoplan` (the cask links the bundled `kaidoplan` and `kaidoplan-mcp` binaries onto your `PATH`)
 - Or GitHub Releases: https://github.com/cygnusyang/KaidoPlan/releases/latest
 
 ## Canonical pages
@@ -51,7 +50,7 @@ Documentation tree (navigation over the pages below):
 
 - Documentation root: https://kaidoplan.cygnusyang.top/docs/index.html
 - Your first clean check: https://kaidoplan.cygnusyang.top/docs/first-plan.html
-- All 21 MCP tools on one page: https://kaidoplan.cygnusyang.top/docs/tool-reference.html
+- All 47 MCP tools on one page: https://kaidoplan.cygnusyang.top/docs/tool-reference.html
 
 Setup and checks:
 
@@ -80,7 +79,7 @@ Comparisons:
 - vs Linear or Todoist over MCP: https://kaidoplan.cygnusyang.top/compare/kaidoplan-vs-linear-todoist-mcp.html
 - vs a spreadsheet Gantt: https://kaidoplan.cygnusyang.top/compare/kaidoplan-vs-excel-gantt.html
 
-Tool reference (21 MCP tools, grouped):
+Tool reference (47 MCP tools, grouped):
 
 - Project files (3 tools): https://kaidoplan.cygnusyang.top/features/project-files.html
 - Tasks and WBS (6 tools): https://kaidoplan.cygnusyang.top/features/tasks-and-wbs.html
@@ -98,9 +97,9 @@ Tool reference (21 MCP tools, grouped):
 |---|---|
 | Developer | cygnus — independent developer, https://github.com/cygnusyang |
 | Platform | macOS 14 or later |
-| Current public release | v4.4.2, published 2026-12-12 |
+| Current public release | v4.5.1, published 2026-12-24 |
 | Plan file | `.kaido`, plain JSON, `formatVersion` 2 |
-| MCP tools | 21, stdio JSON-RPC |
+| MCP tools | 47, stdio JSON-RPC |
 | Trial | 30 days, all features, no account required for the direct download |
 | After the trial | free tier, not stopped: full workbench, AI read-only, 3 exports a month |
 | Pro | USD 9.99 per year — AI write-back, unlimited exports |

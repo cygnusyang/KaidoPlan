@@ -109,9 +109,8 @@
 <p class="meta">Updated 2026-11-16 · by cygnus, the developer of KaidoPlan</p>
 <h2>Before you start</h2>
 <p>You need macOS 14 or later and about ten minutes. No account is involved: the app never asks you to sign in, and the plan is a file on your disk. The direct download includes a 30-day trial of every feature.</p>
-<pre><code>brew install --cask cygnusyang/kaidoplan/kaidoplan
-brew install cygnusyang/kaidoplan/kaidoplan-cli</code></pre>
-<p>The CLI is optional for planning in the GUI, but you will want it for the checks below and for anything an agent does on your behalf. If you would rather not use Homebrew, the same builds are on <a href="https://github.com/cygnusyang/KaidoPlan/releases/latest">GitHub Releases</a>.</p>
+<pre><code>brew install --cask cygnusyang/kaido/kaidoplan</code></pre>
+<p>The CLI is optional for planning in the GUI, but you will want it for the checks below and for anything an agent does on your behalf. If you would rather not use Homebrew, download the DMG from <a href="https://github.com/cygnusyang/KaidoPlan/releases/latest">GitHub Releases</a> and drag the app to Applications; the CLI and MCP helper are already inside the app at <code>KaidoPlan.app/Contents/Resources/bin/</code>. Link them into your PATH once with <code>mkdir -p ~/.local/bin &amp;&amp; ln -sf /Applications/KaidoPlan.app/Contents/Resources/bin/kaidoplan{,-mcp} ~/.local/bin/</code> and add <code>~/.local/bin</code> to <code>PATH</code> in <code>~/.zshrc</code>. In the app, the MCP client switches live under <strong>Project → MCP Service…</strong>.</p>
 
 <h2>1. Give the project a window before you add any work</h2>
 <p>Create a project and set a start and an end date. This is not decoration: the window is what every violation check is measured against. A task that finishes after the project end is a violation, and it cannot be reported if the project has no end.</p>

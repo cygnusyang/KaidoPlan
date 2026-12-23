@@ -22,7 +22,7 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "The 21 MCP tools",
+  "headline": "The 47 MCP tools",
   "description": "A single-page reference for the 21 KaidoPlan MCP tools: project files, tasks and WBS, scheduling, violation checks, status write-back, resources and baselines, each linked to the full explanation.",
   "url": "https://kaidoplan.cygnusyang.top/docs/tool-reference.html",
   "datePublished": "2026-12-16",
@@ -61,7 +61,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "The 21 MCP tools",
+      "name": "The 47 MCP tools",
       "item": "https://kaidoplan.cygnusyang.top/docs/tool-reference.html"
     }
   ]
@@ -74,7 +74,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Can an agent call all 21 tools during the trial?",
+      "name": "Can an agent call all 47 tools during the trial?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The trial unlocks every feature, including agent read and write access. After the trial the free tier keeps the planning workbench and read-only agent access; write-back and unlimited report exports need Pro."
@@ -104,7 +104,7 @@
 <header class="wrap nav"><a class="brand" href="../index.html" aria-label="KaidoPlan home">kaidoplan<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="../guides.html">Guides</a><a href="../index.html#pricing">Pricing</a><a class="pill" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content">Download for macOS ↗</a></nav></header>
 <main class="prose" id="main">
 <p class="kicker">Documentation · reference</p>
-<h1>The 21 MCP tools</h1>
+<h1>The 47 MCP tools</h1>
 <p class="dek">Every tool grouped by what you would ask for, with one-line scope and a link to the page that explains the fields, limits and failure modes.</p>
 <p class="meta">Updated 2026-12-16 · by cygnus, the developer of KaidoPlan</p>
 
@@ -117,6 +117,8 @@
 <tr><td><code>project_create</code></td><td>Create a plan and set its project window.</td></tr>
 <tr><td><code>project_open</code></td><td>Open an existing .kaido plan.</td></tr>
 <tr><td><code>project_save</code></td><td>Persist the plan to disk, including save-as.</td></tr>
+<tr><td><code>project_update</code></td><td>Update project title, window and scheduling direction.</td></tr>
+<tr><td><code>project_summary</code></td><td>Task/group/milestone and status counts plus baseline variance aggregates.</td></tr>
 </tbody>
 </table>
 
@@ -130,6 +132,10 @@
 <tr><td><code>task_update</code></td><td>Update fields, dependencies and notes.</td></tr>
 <tr><td><code>task_delete</code></td><td>Remove a task from the plan.</td></tr>
 <tr><td><code>wbs_import</code></td><td>Turn a nested breakdown into a dependency graph.</td></tr>
+<tr><td><code>task_indent</code></td><td>Indent a task under its preceding sibling.</td></tr>
+<tr><td><code>task_outdent</code></td><td>Outdent a task one level.</td></tr>
+<tr><td><code>task_move</code></td><td>Move a task to a target parent and position.</td></tr>
+<tr><td><code>task_depend</code></td><td>Incrementally add or remove dependencies of one task.</td></tr>
 </tbody>
 </table>
 
@@ -177,6 +183,40 @@
 <tr><td><code>baseline_variance</code></td><td>Compare the frozen schedule with the current one.</td></tr>
 <tr><td><code>baseline_delete</code></td><td>Remove a baseline.</td></tr>
 <tr><td><code>baseline_set_color</code></td><td>Colour a baseline in the workbench.</td></tr>
+<tr><td><code>baseline_rename</code></td><td>Rename a baseline without changing its frozen entries.</td></tr>
+</tbody>
+</table>
+
+<h2>Reports and traceability</h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>report_export</code></td><td>Render the delivery report as HTML.</td></tr>
+<tr><td><code>traceability_report</code></td><td>Read the requirement-to-deliverable traceability graph.</td></tr>
+</tbody>
+</table>
+
+<h2>Planning sessions</h2>
+<table>
+<thead><tr><th>Tool</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td><code>planning_policy_get</code></td><td>Return the effective planning policy with per-field provenance.</td></tr>
+<tr><td><code>planning_context</code></td><td>Structured context for one planning session.</td></tr>
+<tr><td><code>planning_begin</code></td><td>Open a session and freeze its plan revision and policy.</td></tr>
+<tr><td><code>planning_submit</code></td><td>Register a draft revision.</td></tr>
+<tr><td><code>planning_validate</code></td><td>Run the deterministic quality gate on the draft.</td></tr>
+<tr><td><code>planning_issues</code></td><td>Page through issues of the latest quality report.</td></tr>
+<tr><td><code>planning_semantic_submit</code></td><td>Submit an external agent's semantic review.</td></tr>
+<tr><td><code>planning_revise</code></td><td>Revise the draft with a batch of restricted operations.</td></tr>
+<tr><td><code>planning_diff</code></td><td>Read the change set registered for one draft revision.</td></tr>
+<tr><td><code>planning_request_review</code></td><td>Send the validated draft for review.</td></tr>
+<tr><td><code>planning_commit</code></td><td>Commit the approved draft to the formal plan.</td></tr>
+<tr><td><code>planning_status</code></td><td>Current state of one planning session.</td></tr>
+<tr><td><code>planning_resume</code></td><td>Resume a paused or interrupted session.</td></tr>
+<tr><td><code>planning_cancel</code></td><td>Cancel a session.</td></tr>
+<tr><td><code>planning_metrics</code></td><td>Read the plan-quality metrics snapshot.</td></tr>
+<tr><td><code>planning_lessons</code></td><td>List planning lessons.</td></tr>
+<tr><td><code>planning_lesson_propose</code></td><td>Propose a candidate planning lesson.</td></tr>
 </tbody>
 </table>
 
@@ -184,7 +224,7 @@
 <p>The most useful checks are also CLI commands: <code>kaidoplan schedule compute</code>, <code>kaidoplan schedule path</code> and <code>kaidoplan violations</code>, each taking <code>--file plan.kaido</code>. See <a href="../features/cli.html">CLI reference</a> for the rest and for using the check in CI.</p>
 
 <h2>Questions this page does not answer</h2>
-<details><summary>Can an agent call all 21 tools during the trial?</summary><p>The trial unlocks every feature, including agent read and write access. After the trial the free tier keeps the planning workbench and read-only agent access; write-back and unlimited report exports need Pro.</p></details>
+<details><summary>Can an agent call all 47 tools during the trial?</summary><p>The trial unlocks every feature, including agent read and write access. After the trial the free tier keeps the planning workbench and read-only agent access; write-back and unlimited report exports need Pro.</p></details>
 <details><summary>Do I have to use MCP to plan?</summary><p>No. The CLI reads the same .kaido file and covers the scheduling and violation checks. MCP is for the agent that is already working in your editor.</p></details>
 <details><summary>Which tool do I use when a date looks wrong?</summary><p>Run schedule_compute and schedule_critical_path to see which chain sets the finish date, then violations_list for conflicts. The walkthrough in first-plan shows the full sequence.</p></details>
 <div class="cta"><strong>KaidoPlan runs on macOS 14 or later.</strong><p>Try every feature free for 30 days with the direct download. Continue with full access for $9.99 per year.</p><a class="button" href="https://github.com/cygnusyang/KaidoPlan/releases/latest/download/KaidoPlan.dmg" data-track="download_click" data-track-page="content-cta">Download KaidoPlan</a><a class="button secondary" href="../index.html#pricing">Pricing</a></div>
