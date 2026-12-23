@@ -7,7 +7,7 @@ Claude Code and Codex do the work; KaidoPlan keeps the WBS, dependencies, schedu
 **Install (macOS 14+) — copy one line:**
 
 ```bash
-brew install --cask cygnusyang/kaidoplan/kaidoplan
+brew install --cask cygnusyang/kaido/kaidoplan
 ```
 
 **[Download for macOS](https://github.com/cygnusyang/KaidoPlan/releases/latest)** · **[Documentation](https://kaidoplan.cygnusyang.top/docs/index.html)** · **[Website](https://kaidoplan.cygnusyang.top/?utm_source=github-readme)** · **[中文](https://kaidoplan.cygnusyang.top/zh.html)** · **[Discussions](https://github.com/cygnusyang/KaidoPlan/discussions)** · **[Privacy](https://kaidoplan.cygnusyang.top/privacy.html)**
