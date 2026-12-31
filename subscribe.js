@@ -43,11 +43,21 @@
     status.className = "subscribe-status" + (kind ? " is-" + kind : "");
   }
 
+  /* 读屏只知道"有个状态变了"，不知道变的是不是这个输入框的问题：空邮箱和格式错要把
+     aria-invalid 打开，重试成功或请求失败再关掉（失败不是用户填错）。 */
+  function markInvalid(bad) {
+    if (!input) return;
+    if (bad) { input.setAttribute("aria-invalid", "true"); }
+    else { input.removeAttribute("aria-invalid"); }
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var email = (input.value || "").trim();
+    markInvalid(false);
     if (!email) {
       setStatus(copy.empty, "error");
+      markInvalid(true);
       input.focus();
       return;
     }
@@ -82,6 +92,7 @@
           if (window.kTrack) window.kTrack("subscribe_submit", { p: "updates" });
         } else if (r.status === 400) {
           setStatus(copy.bad, "error");
+          markInvalid(true);
           if (window.kTrack) window.kTrack("subscribe_fail", { p: "updates" });
         } else if (r.status === 429) {
           setStatus(copy.limit, "error");
